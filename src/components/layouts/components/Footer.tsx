@@ -1,0 +1,204 @@
+import React from "react";
+import {
+  Box,
+  Container,
+  Stack,
+  Typography,
+  Link,
+  Divider,
+  Grid,
+} from "@mui/material";
+import { Instagram, LinkedIn, Twitter } from "@mui/icons-material";
+
+export const Footer: React.FC = () => {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <Box
+      component="footer"
+      sx={{
+        py: 10,
+        borderTop: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.default",
+      }}
+    >
+      <Container maxWidth="lg">
+        {/* Top Grid */}
+        <Grid container spacing={6} sx={{ mb: 8 }}>
+          {/* Brand */}
+          <Grid item xs={12} md={4}>
+            <Typography variant="h5" fontWeight={700} mb={2}>
+              React Dev.
+            </Typography>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ lineHeight: 1.7 }}
+            >
+              Building scalable, performant web applications with the modern
+              React ecosystem.
+            </Typography>
+          </Grid>
+
+          {/* Quick Links */}
+          <Grid item xs={12} md={4}>
+            <Typography variant="subtitle1" fontWeight={700} mb={2}>
+              Quick Links
+            </Typography>
+            <Stack spacing={1}>
+              {[
+                { label: "Work", href: "#work" },
+                { label: "Process", href: "#process" },
+                { label: "About", href: "#about" },
+                { label: "Contact", href: "#contact" },
+              ].map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  underline="none"
+                  color="text.secondary"
+                  sx={{
+                    fontSize: "0.9rem",
+                    transition: "color 0.3s",
+                    "&:hover": { color: "primary.main" },
+                  }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </Stack>
+          </Grid>
+
+          {/* Social + Availability */}
+          <Grid item xs={12} md={4}>
+            <Typography variant="subtitle1" fontWeight={700} mb={2}>
+              Connect
+            </Typography>
+
+            <Stack direction="row" spacing={2} mb={3}>
+              {[
+                {
+                  icon: <LinkedIn />,
+                  href: "https://linkedin.com",
+                  label: "LinkedIn",
+                },
+                {
+                  icon: <Twitter />,
+                  href: "https://twitter.com",
+                  label: "Twitter",
+                },
+                {
+                  icon: <Instagram />,
+                  href: "https://instagram.com",
+                  label: "Instagram",
+                },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 2,
+                    bgcolor: "primary.main",
+                    color: "primary.contrastText",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    transition: "transform 0.3s, background 0.3s",
+                    "&:hover": {
+                      transform: "scale(1.1)",
+                      bgcolor: "primary.dark",
+                    },
+                  }}
+                >
+                  {item.icon}
+                </Link>
+              ))}
+            </Stack>
+
+            {/* Availability Badge */}
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1}
+              sx={{
+                display: "inline-flex",
+                px: 2,
+                py: 1,
+                borderRadius: "9999px",
+                bgcolor: "primary.main",
+                color: "primary.contrastText",
+                fontSize: "0.875rem",
+                fontWeight: 500,
+              }}
+            >
+              <Box
+                sx={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  bgcolor: "white",
+                  animation: "pulse 1.5s infinite",
+                  "@keyframes pulse": {
+                    "0%, 100%": { opacity: 0.6 },
+                    "50%": { opacity: 1 },
+                  },
+                }}
+              />
+              Currently available
+            </Stack>
+          </Grid>
+        </Grid>
+
+        {/* Divider */}
+        <Divider sx={{ borderColor: "divider", mb: 4 }} />
+
+        {/* Bottom Bar */}
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          justifyContent="space-between"
+          alignItems="center"
+          spacing={2}
+          sx={{
+            color: "text.secondary",
+            fontSize: "0.9rem",
+          }}
+        >
+          <Typography variant="body2" color="text.secondary">
+            © {currentYear} React Frontend Developer. All rights reserved.
+          </Typography>
+
+          <Stack direction="row" spacing={4}>
+            <Link
+              href="#privacy"
+              underline="none"
+              color="text.secondary"
+              sx={{
+                transition: "color 0.3s",
+                "&:hover": { color: "primary.main" },
+              }}
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="#terms"
+              underline="none"
+              color="text.secondary"
+              sx={{
+                transition: "color 0.3s",
+                "&:hover": { color: "primary.main" },
+              }}
+            >
+              Terms of Service
+            </Link>
+          </Stack>
+        </Stack>
+      </Container>
+    </Box>
+  );
+};
