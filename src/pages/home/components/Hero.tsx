@@ -78,7 +78,7 @@ export const Hero: React.FC = () => {
               },
             }}
           />
-          Open to opportunities
+          <Typography>Open to opportunities</Typography>
         </Stack>
 
         {/* Title */}

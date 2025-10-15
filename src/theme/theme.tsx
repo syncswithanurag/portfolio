@@ -122,17 +122,17 @@ export const getTheme = (brandColor: string = '#1DC98F'): ThemeOptions =>
         fontSize: '0.875rem',
         lineHeight: '1.25rem'
       },
-      h1: {
-        fontSize: '1.5rem',
-        lineHeight: '2rem'
-      },
-      h2: {
-        fontSize: '1.25rem',
-        lineHeight: '1.75rem'
-      },
-      h3: {
-        fontSize: '0.875rem',
-        lineHeight: '1.25rem'
-      }
+      // h1: {
+      //   fontSize: '1.5rem',
+      //   lineHeight: '2rem'
+      // },
+      // h2: {
+      //   fontSize: '1.25rem',
+      //   lineHeight: '1.75rem'
+      // },
+      // h3: {
+      //   fontSize: '0.875rem',
+      //   lineHeight: '1.25rem'
+      // }
     }
   });

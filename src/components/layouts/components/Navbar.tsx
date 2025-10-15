@@ -1,3 +1,4 @@
+// Navbar.tsx
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -14,6 +15,8 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import { ColorPicker } from "antd";
+import { useThemeColor } from "../../../provider/components/DynamicThemeProvider";
 
 const navItems = [
   { name: "Home", path: "/" },
@@ -27,6 +30,7 @@ const navItems = [
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { color, setColor } = useThemeColor();
 
   const isActive = (path: string) => location.pathname === path;
   const handleDrawerToggle = () => setMobileOpen((prev) => !prev);
@@ -46,15 +50,15 @@ export const Navbar: React.FC = () => {
         {/* Logo */}
         <Typography
           component={Link}
+          color="black"
           to="/"
           variant="h6"
           sx={{
             fontWeight: "bold",
-            color: "text.primary",
             textDecoration: "none",
           }}
         >
-          React Dev<span style={{ color: "#3b82f6" }}>.</span>
+          portfolio.anurags
         </Typography>
 
         {/* Desktop Navigation */}
@@ -66,23 +70,22 @@ export const Navbar: React.FC = () => {
           }}
         >
           {navItems.map((item) => (
-            <Button
+            <Box
               key={item.path}
               component={Link}
               to={item.path}
-              color="inherit"
               sx={{
-                fontSize: "0.875rem",
                 fontWeight: 500,
-                textTransform: "none",
+                textDecoration: "none",
                 borderRadius: "20px",
                 color: isActive(item.path) ? "primary.main" : "text.primary",
                 "&:hover": { color: "primary.main" },
               }}
             >
               {item.name}
-            </Button>
+            </Box>
           ))}
+
           <Button
             variant="contained"
             size="small"
@@ -94,6 +97,15 @@ export const Navbar: React.FC = () => {
           >
             Download Resume
           </Button>
+          {/* Theme Color Picker */}
+          <ColorPicker
+            showText={false}
+            value={color}
+            onChange={(c) => setColor(c.toHexString())}
+            style={{
+              marginRight: "1rem",
+            }}
+          />
         </Box>
 
         {/* Mobile Menu Button */}

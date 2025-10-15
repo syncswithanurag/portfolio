@@ -19,7 +19,7 @@ export const ChipTheme = (): {
           success: theme.palette.success.light
         };
 
-        const backgroundColor = bgColor[ownerState.color as keyof typeof bgColor] || theme.palette.error.light;
+        const backgroundColor = bgColor[ownerState.color as keyof typeof bgColor] || theme.palette.primary.light;
 
         return {
           backgroundColor

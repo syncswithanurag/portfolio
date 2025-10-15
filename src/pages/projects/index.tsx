@@ -130,6 +130,7 @@ export const Projects = () => {
                     variant="outlined"
                     sx={{
                       borderColor: theme.palette.primary.main,
+                      bgColor: theme.palette.primary.light,
                       color: theme.palette.primary.main,
                       fontWeight: 500,
                       borderRadius: "999px",

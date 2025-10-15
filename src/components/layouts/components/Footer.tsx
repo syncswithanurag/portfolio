@@ -25,9 +25,9 @@ export const Footer: React.FC = () => {
     >
       <Container maxWidth="lg">
         {/* Top Grid */}
-        <Grid container spacing={6} sx={{ mb: 8 }}>
+        <Grid container spacing={10} sx={{ mb: 8 }}>
           {/* Brand */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Typography variant="h5" fontWeight={700} mb={2}>
               React Dev.
             </Typography>
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
           </Grid>
 
           {/* Quick Links */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Typography variant="subtitle1" fontWeight={700} mb={2}>
               Quick Links
             </Typography>
@@ -71,7 +71,7 @@ export const Footer: React.FC = () => {
           </Grid>
 
           {/* Social + Availability */}
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Typography variant="subtitle1" fontWeight={700} mb={2}>
               Connect
             </Typography>
@@ -150,7 +150,7 @@ export const Footer: React.FC = () => {
                   },
                 }}
               />
-              Currently available
+              <Typography>Currently available</Typography>
             </Stack>
           </Grid>
         </Grid>

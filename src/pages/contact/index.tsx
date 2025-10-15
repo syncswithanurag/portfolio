@@ -9,12 +9,17 @@ import {
   Typography,
   Stack,
   Avatar,
+  useTheme,
 } from "@mui/material";
 import { Mail, LinkedIn, Twitter } from "@mui/icons-material";
 
 export const Contact = () => {
+  const theme = useTheme()
   return (
-    <Box component="section" sx={{ py: 10, bgcolor: "background.paper" }}>
+    <Box
+      component="section"
+      sx={{ py: 10, bgcolor: theme.palette.action.hover }}
+    >
       <Container maxWidth="lg">
         {/* Heading */}
         <Box textAlign="center" mb={8}>
@@ -41,6 +46,7 @@ export const Contact = () => {
                 placeholder="John Doe"
                 variant="outlined"
                 size="medium"
+                sx={{ bgcolor: "white" }}
               />
               <TextField
                 fullWidth
@@ -49,6 +55,7 @@ export const Contact = () => {
                 variant="outlined"
                 type="email"
                 size="medium"
+                sx={{ bgcolor: "white" }}
               />
               <TextField
                 fullWidth
@@ -58,6 +65,7 @@ export const Contact = () => {
                 rows={6}
                 variant="outlined"
                 size="medium"
+                sx={{ bgcolor: "white" }}
               />
               <Button
                 variant="contained"
@@ -70,14 +78,14 @@ export const Contact = () => {
           </Grid>
 
           {/* Contact Info */}
-          <Grid size={{ xs: 12, md: 6 }} >
+          <Grid size={{ xs: 12, md: 6 }}>
             <Stack spacing={4}>
               {/* Contact Cards */}
               <Paper
                 elevation={2}
                 sx={{ p: 4, borderRadius: 4, bgcolor: "background.default" }}
               >
-                <Typography variant="h6" mb={3}>
+                <Typography variant="h5" mb={3}>
                   Get in touch
                 </Typography>
 
@@ -94,11 +102,11 @@ export const Contact = () => {
                       "&:hover": { color: "primary.main" },
                     }}
                   >
-                    <Avatar sx={{ bgcolor: "primary.light" }}>
-                      <Mail />
+                    <Avatar sx={{ color: "primary", bgcolor: "primary.light" }}>
+                      <Mail color="primary" />
                     </Avatar>
                     <Box>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="black">
                         Email
                       </Typography>
                       <Typography variant="body1">
@@ -122,10 +130,10 @@ export const Contact = () => {
                     }}
                   >
                     <Avatar sx={{ bgcolor: "primary.light" }}>
-                      <LinkedIn />
+                      <LinkedIn color="primary" />
                     </Avatar>
                     <Box>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="black">
                         LinkedIn
                       </Typography>
                       <Typography variant="body1">Connect with me</Typography>
@@ -147,10 +155,10 @@ export const Contact = () => {
                     }}
                   >
                     <Avatar sx={{ bgcolor: "primary.light" }}>
-                      <Twitter />
+                      <Twitter color="primary" />
                     </Avatar>
                     <Box>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="black">
                         Twitter
                       </Typography>
                       <Typography variant="body1">
