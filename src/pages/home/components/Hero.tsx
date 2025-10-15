@@ -6,7 +6,7 @@ export const Hero: React.FC = () => {
   return (
     <Box
       component="section"
-      mt={-20}
+      mt={-1}
       sx={{
         position: "relative",
         minHeight: "100vh",
@@ -23,8 +23,8 @@ export const Hero: React.FC = () => {
           position: "absolute",
           inset: 0,
           zIndex: 0,
-          opacity: 0.03,
-          backgroundImage: `url(${''})`,
+          opacity: 0.2,
+          backgroundImage: `url(${"https://picsum.photos/seed/picsum/200/300"})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
