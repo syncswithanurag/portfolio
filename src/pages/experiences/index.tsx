@@ -49,14 +49,14 @@ export const Experiences = () => {
       {/* Section Header */}
       <Box sx={{ textAlign: "center", mb: 10, animation: "slideUp 0.6s ease" }}>
         <Typography variant="h3" sx={{ fontWeight: 700, mb: 2 }}>
-          Development Workflow
+          My Professional Journey
         </Typography>
         <Typography
           variant="h6"
           color="text.secondary"
           sx={{ maxWidth: 600, mx: "auto", lineHeight: 1.6 }}
         >
-          Structured approach to delivering high-quality code
+          A timeline of learning, growth, and achievements
         </Typography>
       </Box>
 

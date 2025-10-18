@@ -9,6 +9,7 @@ import {
   Grid,
 } from "@mui/material";
 import { Instagram, LinkedIn, Twitter } from "@mui/icons-material";
+import logo from "../../../../public/my-logo.png";
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -28,9 +29,20 @@ export const Footer: React.FC = () => {
         <Grid container spacing={10} sx={{ mb: 8 }}>
           {/* Brand */}
           <Grid size={{ xs: 12, md: 4 }}>
-            <Typography variant="h5" fontWeight={700} mb={2}>
-              React Dev.
-            </Typography>
+            <Stack direction="row" alignItems="center">
+              <img src={logo} width={45} height={45} alt="logo" />
+              <Typography
+                color="black"
+                mb={0.8}
+                variant="h6"
+                sx={{
+                  fontWeight: "bold",
+                  textDecoration: "none",
+                }}
+              >
+                portfolio.anurags
+              </Typography>
+            </Stack>
             <Typography
               variant="body2"
               color="text.secondary"

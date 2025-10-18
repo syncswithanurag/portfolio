@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, Button, Container, Typography, Stack } from "@mui/material";
+import heroImage from "../../../assets/images/hero-image.jpg";
 import { ArrowRight } from "@mui/icons-material";
 
 export const Hero: React.FC = () => {
@@ -23,8 +24,8 @@ export const Hero: React.FC = () => {
           position: "absolute",
           inset: 0,
           zIndex: 0,
-          opacity: 0.2,
-          backgroundImage: `url(${"https://picsum.photos/seed/picsum/200/300"})`,
+          opacity: 0.1,
+          backgroundImage: `url(${heroImage})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

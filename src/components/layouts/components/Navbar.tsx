@@ -15,8 +15,8 @@ import {
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import { ColorPicker } from "antd";
-import { useThemeColor } from "../../../provider/components/DynamicThemeProvider";
+import { ThemeColorPicker } from "./ThemeColorPicker";
+import logo from "../../../../public/my-logo.png"
 
 const navItems = [
   { name: "Home", path: "/" },
@@ -30,7 +30,6 @@ const navItems = [
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const { color, setColor } = useThemeColor();
 
   const isActive = (path: string) => location.pathname === path;
   const handleDrawerToggle = () => setMobileOpen((prev) => !prev);
@@ -48,18 +47,22 @@ export const Navbar: React.FC = () => {
     >
       <Toolbar sx={{ justifyContent: "space-between" }}>
         {/* Logo */}
-        <Typography
-          component={Link}
-          color="black"
-          to="/"
-          variant="h6"
-          sx={{
-            fontWeight: "bold",
-            textDecoration: "none",
-          }}
-        >
-          portfolio.anurags
-        </Typography>
+        <Box display='flex' flexDirection='row' alignItems='center' gap={0.3}>
+          <img src={logo} width={35} height={35} />
+          <Typography
+            component={Link}
+            color="black"
+            mb={0.8}
+            to="/"
+            variant="h6"
+            sx={{
+              fontWeight: "bold",
+              textDecoration: "none",
+            }}
+          >
+            portfolio.anurags
+          </Typography>
+        </Box>
 
         {/* Desktop Navigation */}
         <Box
@@ -75,7 +78,7 @@ export const Navbar: React.FC = () => {
               component={Link}
               to={item.path}
               sx={{
-                fontWeight: 500,
+                fontWeight: isActive(item.path) ? 550 : 500,
                 textDecoration: "none",
                 borderRadius: "20px",
                 color: isActive(item.path) ? "primary.main" : "text.primary",
@@ -98,14 +101,7 @@ export const Navbar: React.FC = () => {
             Download Resume
           </Button>
           {/* Theme Color Picker */}
-          <ColorPicker
-            showText={false}
-            value={color}
-            onChange={(c) => setColor(c.toHexString())}
-            style={{
-              marginRight: "1rem",
-            }}
-          />
+          <ThemeColorPicker />
         </Box>
 
         {/* Mobile Menu Button */}

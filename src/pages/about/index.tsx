@@ -11,6 +11,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from "@mui/material";
+import aboutImage from "../../assets/images/about-img.jpeg";
 
 export const About = () => {
   const theme = useTheme();
@@ -64,6 +65,9 @@ export const About = () => {
                 lineHeight: 1.8,
               }}
             >
+              <Typography fontSize={18} fontWeight={500} color="black" mb={1.5}>
+                Developing solutions with engineering discipline....
+              </Typography>
               <Typography paragraph>
                 I am a React frontend developer with 4+ years of experience
                 building production-ready applications for startups and
@@ -162,7 +166,7 @@ export const About = () => {
             >
               <Box
                 component="img"
-                src="https://picsum.photos/200/300"
+                src={aboutImage}
                 alt="About"
                 sx={{
                   width: "100%",
