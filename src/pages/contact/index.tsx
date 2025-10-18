@@ -95,7 +95,7 @@ export const Contact = () => {
                     spacing={2}
                     alignItems="center"
                     component="a"
-                    href="mailto:dev@reactportfolio.com"
+                    href="mailto:anurag.syncs@gmail.com"
                     sx={{
                       textDecoration: "none",
                       color: "text.secondary",
@@ -110,7 +110,7 @@ export const Contact = () => {
                         Email
                       </Typography>
                       <Typography variant="body1">
-                        dev@reactportfolio.com
+                        anurag.syncs@gmail.com
                       </Typography>
                     </Box>
                   </Stack>
@@ -120,7 +120,7 @@ export const Contact = () => {
                     spacing={2}
                     alignItems="center"
                     component="a"
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/anuragvashist/"
                     target="_blank"
                     rel="noopener noreferrer"
                     sx={{
@@ -145,7 +145,7 @@ export const Contact = () => {
                     spacing={2}
                     alignItems="center"
                     component="a"
-                    href="https://twitter.com"
+                    href="https://x.com/syncswithanurag"
                     target="_blank"
                     rel="noopener noreferrer"
                     sx={{
