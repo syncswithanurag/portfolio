@@ -1,4 +1,4 @@
-import { useParams, Link as RouterLink } from "react-router-dom";
+import { useParams, Link as RouterLink, useNavigate } from "react-router-dom";
 import {
   Box,
   Container,
@@ -52,7 +52,7 @@ const projectsData = {
 };
 
 const sectionSx = {
-  py: { xs: 8, md: 12 },
+  py: 10,
 };
 const containerSx = {
   maxWidth: "1200px",
@@ -62,6 +62,7 @@ const containerSx = {
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const project = id ? projectsData[id as keyof typeof projectsData] : null;
   const theme = useTheme();
 
@@ -77,7 +78,7 @@ const ProjectDetail = () => {
           <Typography variant="h4" fontWeight={700} mb={3}>
             Project not found
           </Typography>
-          <Button variant="contained" component={RouterLink} to="/projects">
+          <Button variant="contained" onClick={() => navigate(-1)}>
             Back to Projects
           </Button>
         </Box>
@@ -86,56 +87,35 @@ const ProjectDetail = () => {
   }
 
   return (
-    <Box minHeight="100vh">
+    <Box>
       {/* Hero Section */}
       <Box
         sx={{
-          pt: { xs: 12, md: 16 },
-          pb: { xs: 8, md: 10 },
+          pt: { xs: 8, md: 12 },
+          pb: { xs: 4, md: 7 },
           bgcolor: "action.hover",
         }}
       >
         <Container sx={containerSx}>
           <Button
-            component={RouterLink}
-            to="/projects"
+            onClick={() => navigate(-1)}
+            variant="outlined"
             startIcon={<ArrowBack />}
             sx={{
               mb: 3,
-              color: "text.secondary",
+              color: theme.palette.primary.main,
               textTransform: "none",
               fontSize: 14,
-              "&:hover": { color: "primary.main" },
             }}
           >
             Back to Projects
           </Button>
 
-          {/* Tags */}
-          <Stack direction="row" flexWrap="wrap" spacing={1} mb={3}>
-            {project.tags.map((tag) => (
-              <Box
-                key={tag}
-                sx={{
-                  px: 1.5,
-                  py: 0.5,
-                  bgcolor: "primary.main",
-                  color: "primary.main",
-                  borderRadius: "9999px",
-                  fontSize: 13,
-                  fontWeight: 500,
-                }}
-              >
-                {tag}
-              </Box>
-            ))}
-          </Stack>
-
           <Typography
             sx={{
               fontSize: { xs: "2rem", md: "3rem" },
               fontWeight: 700,
-              mb: 1,
+              mb: 3,
             }}
           >
             {project.title}
@@ -211,6 +191,34 @@ const ProjectDetail = () => {
         </Container>
       </Box>
 
+      {/* Technologies */}
+      <Box sx={sectionSx}>
+        <Container sx={{ ...containerSx, maxWidth: "800px" }}>
+          <Typography variant="h4" fontWeight={700} mb={5}>
+            Technologies Used
+          </Typography>
+          <Stack direction="row" flexWrap="wrap" gap={1.5}>
+            {project.technologies.map((tech) => (
+              <Box
+                key={tech}
+                sx={{
+                  px: 2,
+                  py: 1,
+                  borderRadius: "9999px",
+                  bgcolor: theme.palette.primary.light,
+                  border: `1px solid ${theme.palette.primary.main}`,
+                  color: "primary.main",
+                  fontWeight: 600,
+                  fontSize: 14,
+                }}
+              >
+                {tech}
+              </Box>
+            ))}
+          </Stack>
+        </Container>
+      </Box>
+
       {/* Challenge & Solution */}
       <Box sx={{ ...sectionSx, bgcolor: "action.hover" }}>
         <Container sx={{ ...containerSx, maxWidth: "800px" }}>
@@ -271,7 +279,7 @@ const ProjectDetail = () => {
       </Box>
 
       {/* Features */}
-      <Box sx={{ ...sectionSx, bgcolor: "action.hover" }}>
+      <Box sx={{ ...sectionSx }}>
         <Container sx={{ ...containerSx, maxWidth: "800px" }}>
           <Typography variant="h4" fontWeight={700} mb={5}>
             Key Features
@@ -279,14 +287,14 @@ const ProjectDetail = () => {
           <Grid container spacing={2}>
             {project.features.map((feature, i) => (
               <Grid size={{ xs: 12, md: 6 }} key={i}>
-                <Stack direction="row" spacing={2} alignItems="flex-start">
+                <Stack direction="row" spacing={2} alignItems="center">
                   <Box
                     sx={{
                       width: 8,
                       height: 8,
                       borderRadius: "50%",
                       bgcolor: "primary.main",
-                      mt: 1.2,
+                      flexShrink: 0,
                     }}
                   />
                   <Typography fontSize={17}>{feature}</Typography>
@@ -294,33 +302,6 @@ const ProjectDetail = () => {
               </Grid>
             ))}
           </Grid>
-        </Container>
-      </Box>
-
-      {/* Technologies */}
-      <Box sx={sectionSx}>
-        <Container sx={{ ...containerSx, maxWidth: "800px" }}>
-          <Typography variant="h4" fontWeight={700} mb={5}>
-            Technologies Used
-          </Typography>
-          <Stack direction="row" flexWrap="wrap" gap={1.5}>
-            {project.technologies.map((tech) => (
-              <Box
-                key={tech}
-                sx={{
-                  px: 2,
-                  py: 1,
-                  borderRadius: "9999px",
-                  bgcolor: "primary.main",
-                  color: "primary.contrastText",
-                  fontWeight: 600,
-                  fontSize: 14,
-                }}
-              >
-                {tech}
-              </Box>
-            ))}
-          </Stack>
         </Container>
       </Box>
 
