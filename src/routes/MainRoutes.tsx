@@ -8,6 +8,7 @@ import { Projects } from '../pages/projects';
 import { Skills } from '../pages/skills';
 import { Contact } from '../pages/contact';
 import { Experiences } from '../pages/experiences';
+import ProjectDetail from '../pages/projects/components/ProjectDetails';
 
 export default function MainRoutes() {
   return (
@@ -34,6 +35,14 @@ export default function MainRoutes() {
           element={
             <Main>
               <Projects />
+            </Main>
+          }
+        />
+        <Route
+          path={home.project}
+          element={
+            <Main>
+              <ProjectDetail />
             </Main>
           }
         />

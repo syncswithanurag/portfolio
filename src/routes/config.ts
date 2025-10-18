@@ -1,8 +1,9 @@
 export const home = {
-  index: '/',
-  about: 'about',
-  skills: 'skills',
-  projects: 'projects',
-  experience: 'experience',
-  contact: 'contact',
+  index: "/",
+  about: "about",
+  skills: "skills",
+  projects: "projects",
+  project: "projects/:id",
+  experience: "experience",
+  contact: "contact",
 };
