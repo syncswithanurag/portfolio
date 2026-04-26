@@ -7,32 +7,32 @@ import {
   useTheme,
   Grid,
 } from "@mui/material";
-import { LayersOutlined, QrCode2, Smartphone, ZoomInMap } from "@mui/icons-material";
+import { LayersOutlined, QrCode2, Security, ZoomInMap } from "@mui/icons-material";
 
 const services = [
   {
     icon: QrCode2,
-    title: "React Development",
+    title: "React + TypeScript Development",
     description:
-      "Building scalable, performant applications with React 18+, hooks, context, and modern patterns.",
+      "Building scalable and maintainable applications with React, TypeScript, Redux, Zustand, and React Query.",
   },
   {
     icon: LayersOutlined,
-    title: "Next.js & SSR",
+    title: "Tooling & Frontend Architecture",
     description:
-      "Server-side rendered applications with Next.js for optimal performance and SEO.",
+      "Hands-on with Webpack, Babel, ESLint, Jest, Storybook, Microfrontend patterns, and Module Federation.",
   },
   {
-    icon: Smartphone,
-    title: "Responsive UI",
+    icon: Security,
+    title: "API Integration & Security",
     description:
-      "Pixel-perfect, mobile-first interfaces using Tailwind CSS, shadcn/ui, and CSS-in-JS.",
+      "Working with REST and GraphQL APIs while applying XSS/CSRF prevention and production monitoring with Sentry.",
   },
   {
     icon: ZoomInMap,
-    title: "Performance Optimization",
+    title: "Performance & Accessibility",
     description:
-      "Code splitting, lazy loading, and performance tuning for lightning-fast user experiences.",
+      "Performance profiling, browser debugging, lazy loading, and WCAG-focused implementations for inclusive UX.",
   },
 ];
 
@@ -69,7 +69,7 @@ export const Skills = () => {
             lineHeight: 1.6,
           }}
         >
-          Full-stack frontend development with modern JavaScript ecosystem
+          Core frontend capabilities built across real production products
         </Typography>
       </Box>
 

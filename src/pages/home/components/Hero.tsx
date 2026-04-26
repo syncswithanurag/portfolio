@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Button, Container, Typography, Stack } from "@mui/material";
 import heroImage from "../../../assets/images/hero-image.jpg";
 import { ArrowRight } from "@mui/icons-material";
+import { Link as RouterLink } from "react-router-dom";
 
 export const Hero: React.FC = () => {
   return (
@@ -97,11 +98,11 @@ export const Hero: React.FC = () => {
           <Box component="span" sx={{ fontStyle: "italic", fontWeight: 300 }}>
             scalable
           </Box>{" "}
-          web apps
+          frontend systems
           <br />
           with{" "}
           <Box component="span" sx={{ color: "primary.main" }}>
-            React
+            React + TypeScript
           </Box>
         </Typography>
 
@@ -117,8 +118,9 @@ export const Hero: React.FC = () => {
             mt: 0, // no top margin
           }}
         >
-          Frontend developer specializing in React, TypeScript, and Next.js. I
-          build fast, accessible, and maintainable web applications.
+          Software Developer at Bluebash Consulting with 3+ years of experience
+          delivering high-performance, accessible, and user-centric products for
+          global users.
         </Typography>
 
         {/* Buttons */}
@@ -130,6 +132,8 @@ export const Hero: React.FC = () => {
           sx={{ mt: 0 }}
         >
           <Button
+            component={RouterLink}
+            to="/projects"
             variant="contained"
             size="large"
             endIcon={<ArrowRight />}
@@ -145,6 +149,9 @@ export const Hero: React.FC = () => {
             View projects
           </Button>
           <Button
+            component="a"
+            href="/anurag-fe-resume.pdf"
+            download
             variant="outlined"
             size="large"
             sx={{

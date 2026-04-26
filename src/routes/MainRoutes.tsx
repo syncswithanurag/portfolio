@@ -9,6 +9,7 @@ import { Skills } from '../pages/skills';
 import { Contact } from '../pages/contact';
 import { Experiences } from '../pages/experiences';
 import ProjectDetail from '../pages/projects/components/ProjectDetails';
+import { Github } from '../pages/github';
 
 export default function MainRoutes() {
   return (
@@ -59,6 +60,14 @@ export default function MainRoutes() {
           element={
             <Main>
               <Experiences />
+            </Main>
+          }
+        />
+        <Route
+          path={home.github}
+          element={
+            <Main>
+              <Github />
             </Main>
           }
         />

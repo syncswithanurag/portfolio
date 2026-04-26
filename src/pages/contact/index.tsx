@@ -11,7 +11,7 @@ import {
   Avatar,
   useTheme,
 } from "@mui/material";
-import { Mail, LinkedIn, Twitter } from "@mui/icons-material";
+import { GitHub, Mail, LinkedIn, Phone } from "@mui/icons-material";
 
 export const Contact = () => {
   const theme = useTheme()
@@ -31,8 +31,8 @@ export const Contact = () => {
             color="text.secondary"
             sx={{ maxWidth: 600, mx: "auto" }}
           >
-            Open to exciting opportunities. Whether you are hiring or want to
-            discuss a project, I would love to hear from you.
+            Open to frontend and product engineering opportunities. If you are
+            hiring or collaborating on a product, I would love to connect.
           </Typography>
         </Box>
 
@@ -120,6 +120,29 @@ export const Contact = () => {
                     spacing={2}
                     alignItems="center"
                     component="a"
+                    href="tel:+919592999947"
+                    sx={{
+                      textDecoration: "none",
+                      color: "text.secondary",
+                      "&:hover": { color: "primary.main" },
+                    }}
+                  >
+                    <Avatar sx={{ bgcolor: "primary.light" }}>
+                      <Phone color="primary" />
+                    </Avatar>
+                    <Box>
+                      <Typography variant="body2" color="black">
+                        Phone
+                      </Typography>
+                      <Typography variant="body1">+91 95929 99947</Typography>
+                    </Box>
+                  </Stack>
+
+                  <Stack
+                    direction="row"
+                    spacing={2}
+                    alignItems="center"
+                    component="a"
                     href="https://www.linkedin.com/in/anuragvashist/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -136,7 +159,9 @@ export const Contact = () => {
                       <Typography variant="body2" color="black">
                         LinkedIn
                       </Typography>
-                      <Typography variant="body1">Connect with me</Typography>
+                      <Typography variant="body1">
+                        linkedin.com/in/anuragvashist
+                      </Typography>
                     </Box>
                   </Stack>
 
@@ -145,7 +170,7 @@ export const Contact = () => {
                     spacing={2}
                     alignItems="center"
                     component="a"
-                    href="https://x.com/syncswithanurag"
+                    href="https://github.com/syncswithanurag"
                     target="_blank"
                     rel="noopener noreferrer"
                     sx={{
@@ -155,14 +180,14 @@ export const Contact = () => {
                     }}
                   >
                     <Avatar sx={{ bgcolor: "primary.light" }}>
-                      <Twitter color="primary" />
+                      <GitHub color="primary" />
                     </Avatar>
                     <Box>
                       <Typography variant="body2" color="black">
-                        Twitter
+                        GitHub
                       </Typography>
                       <Typography variant="body1">
-                        Follow for updates
+                        github.com/syncswithanurag
                       </Typography>
                     </Box>
                   </Stack>
@@ -183,9 +208,9 @@ export const Contact = () => {
                   Quick response time
                 </Typography>
                 <Typography variant="body2" sx={{ opacity: 0.9 }}>
-                  I typically respond to inquiries within 24 hours. For job
-                  opportunities, I can share my resume and schedule interviews
-                  promptly.
+                  I typically respond within 24 hours. Feel free to share role
+                  details, project context, or timelines in your message for a
+                  faster conversation.
                 </Typography>
               </Paper>
             </Stack>

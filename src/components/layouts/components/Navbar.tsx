@@ -24,6 +24,7 @@ const navItems = [
   { name: "Skills", path: "/skills" },
   { name: "Projects", path: "/projects" },
   { name: "Experience", path: "/experience" },
+  { name: "Github", path: "/github" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -90,6 +91,10 @@ export const Navbar: React.FC = () => {
           ))}
 
           <Button
+            component="a"
+            href="https://www.linkedin.com/in/anuragvashist/"
+            target="_blank"
+            rel="noopener noreferrer"
             variant="contained"
             size="small"
             sx={{
@@ -148,6 +153,10 @@ export const Navbar: React.FC = () => {
           ))}
           <Box display="flex" justifyContent="center" mt={2}>
             <Button
+              component="a"
+              href="https://www.linkedin.com/in/anuragvashist/"
+              target="_blank"
+              rel="noopener noreferrer"
               variant="contained"
               size="small"
               sx={{

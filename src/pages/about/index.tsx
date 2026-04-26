@@ -69,26 +69,23 @@ export const About = () => {
                 Developing solutions with engineering discipline....
               </Typography>
               <Typography paragraph>
-                I am a React frontend developer with 4+ years of experience
-                building production-ready applications for startups and
-                enterprises. My expertise lies in creating scalable,
-                maintainable codebases that deliver exceptional user
-                experiences.
+                I am a frontend-focused software developer with 3+ years of
+                experience building production web applications using React,
+                TypeScript, and modern component-driven architecture.
               </Typography>
 
               <Typography paragraph>
-                I specialize in the React ecosystem—React 18+, Next.js,
-                TypeScript, Redux, React Query—and have deep knowledge of modern
-                CSS frameworks like Tailwind and component libraries like
-                shadcn/ui. I write clean, tested code that other developers love
-                to work with.
+                At Bluebash Consulting, I have delivered frontend systems that
+                support high concurrency, integrated secure payment flows with
+                Stripe and PayArc, and built real-time communication experiences
+                using LiveKit and WebRTC.
               </Typography>
 
               <Typography paragraph>
-                What drives me is the intersection of performance and user
-                experience. I am obsessed with Core Web Vitals, accessibility
-                standards, and building applications that are fast, inclusive,
-                and maintainable at scale.
+                I care deeply about performance, accessibility (WCAG), and
+                maintainability. My work focuses on creating reliable UX across
+                browsers while keeping codebases scalable for fast product
+                iteration.
               </Typography>
             </Box>
 
@@ -104,9 +101,9 @@ export const About = () => {
 
               <List disablePadding>
                 {[
-                  "Building scalable React applications with TypeScript",
-                  "Performance optimization and Core Web Vitals",
-                  "Writing maintainable, well-documented code",
+                  "Scalable frontend architecture for high-traffic products",
+                  "Real-time communication with LiveKit, WebRTC, and Twilio",
+                  "Secure integrations with Stripe and PayArc",
                 ].map((strength, i) => (
                   <ListItem
                     key={i}
@@ -192,10 +189,10 @@ export const About = () => {
               }}
             >
               <Typography variant="h3" fontWeight={700} mb={0.5}>
-                4+
+                3+
               </Typography>
               <Typography variant="body2" fontWeight={500}>
-                Years building production React applications
+                Years building production frontend applications
               </Typography>
             </Paper>
           </Grid>

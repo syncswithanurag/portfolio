@@ -12,7 +12,7 @@ const faqs = [
   {
     question: "What technologies are you most experienced with?",
     answer:
-      "I specialize in React 18+, Next.js 13/14, TypeScript, Redux/Zustand, React Query, Tailwind CSS, and shadcn/ui. I also have experience with Jest, React Testing Library, Git, and CI/CD pipelines.",
+      "I primarily work with React, TypeScript, JavaScript (ES6+), Redux, Zustand, React Query, HTML5, and CSS3. I also use tooling such as Webpack, Babel, ESLint, Jest, and Storybook.",
   },
   {
     question: "Can you work with our existing codebase?",
@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "Do you work remotely or on-site?",
     answer:
-      "I am open to both remote and hybrid arrangements. For remote work, I maintain regular communication through Slack, daily standups, and use tools like GitHub for code collaboration. On-site work depends on location.",
+      "I am open to remote and hybrid opportunities. I am currently based in Sonipat, Haryana and have worked with distributed teams using GitHub, agile workflows, and async collaboration practices.",
   },
   {
     question: "What is your typical availability?",
@@ -32,17 +32,17 @@ const faqs = [
   {
     question: "Do you do backend development as well?",
     answer:
-      "While my expertise is frontend, I have working knowledge of Node.js, Express, and REST/GraphQL APIs. I can handle full-stack tasks but prefer to focus on what I do best—frontend development.",
+      "My core strength is frontend engineering, but I regularly work with backend teams and APIs including REST and GraphQL. I am comfortable owning integration-heavy frontend features end-to-end.",
   },
   {
     question: "How do you ensure code quality?",
     answer:
-      "I write unit tests with Jest and React Testing Library, use ESLint and Prettier for code consistency, follow SOLID principles, conduct peer code reviews, and maintain comprehensive documentation.",
+      "I use ESLint, Jest, code reviews, and component-based architecture practices. I also focus on accessibility standards, performance profiling, and stable rollout of production features.",
   },
   {
     question: "What is your notice period?",
     answer:
-      "For contract positions, I typically require 2-4 weeks notice. For full-time roles, this can be discussed during the interview process based on current commitments.",
+      "I am open to discussing timelines based on role type and project requirements. For best coordination, I prefer defining onboarding timelines during final interview stages.",
   },
   {
     question: "Are you open to relocation?",

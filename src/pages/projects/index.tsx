@@ -14,46 +14,32 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 const projects = [
   {
-    id: "ecommerce-platform",
-    title: "E-Commerce Platform",
-    client: "TechMart Solutions",
-    year: "2024",
+    id: "kickcall-ai",
+    title: "Kickcall AI",
+    client: "Bluebash Consulting Pvt Ltd",
+    year: "Dec 2024 - Present",
     challenge:
-      "Build a scalable e-commerce platform handling 10K+ products with real-time inventory and payment processing.",
+      "Build an AI-driven voice communication and workflow platform with smooth collaboration and performant dynamic interfaces.",
     solution:
-      "Developed with React 18, TypeScript, Redux Toolkit for state management, and integrated Stripe. Implemented virtualization for product lists and optimistic UI updates.",
+      "Built with Vite, React, TypeScript, React Query, React Flow, LiveKit, and Material UI. Added robust form handling using React Hook Form and Zod, plus Sentry monitoring and Jest tests.",
     results:
-      "40% faster page loads, 99.9% uptime, processed $2M+ in first quarter",
+      "Improved real-time collaboration reliability, optimized large data-grid rendering, and delivered a polished responsive UX.",
     image: null,
-    tags: ["React", "TypeScript", "Redux"],
+    tags: ["React", "TypeScript", "LiveKit"],
   },
   {
-    id: "saas-dashboard",
-    title: "SaaS Dashboard Application",
-    client: "DataFlow Analytics",
-    year: "2024",
+    id: "itrust",
+    title: "iTRUST",
+    client: "Bluebash Consulting Pvt Ltd",
+    year: "Jul 2023 - Nov 2024",
     challenge:
-      "Create an enterprise dashboard with real-time data visualization, complex filtering, and role-based access control.",
+      "Create a real-time healthcare communication and payment product with reliable calling, messaging, and secure transactions.",
     solution:
-      "Built with Next.js 14, React Query for data fetching, Recharts for visualizations, and shadcn/ui components. Implemented SSR for initial load performance.",
+      "Developed calling and messaging workflows with Twilio and Bandwidth, integrated Stripe and PayArc, and optimized data fetching and rendering behavior.",
     results:
-      "50% reduction in load time, supports 5K+ concurrent users, 95% user satisfaction",
+      "Reduced latency, improved call stability, and improved overall application responsiveness and usability.",
     image: null,
-    tags: ["Next.js", "React Query", "Charts"],
-  },
-  {
-    id: "healthcare-portal",
-    title: "Healthcare Portal",
-    client: "MediCare Connect",
-    year: "2023",
-    challenge:
-      "Develop HIPAA-compliant patient portal with appointment scheduling, medical records, and telemedicine features.",
-    solution:
-      "Created secure React application with Auth0 integration, encrypted data storage, accessibility compliance (WCAG 2.1 AA), and responsive design for all devices.",
-    results:
-      "10K+ active users, 4.8/5 app store rating, 30% reduction in support calls",
-    image: null,
-    tags: ["React", "Security", "Accessibility"],
+    tags: ["React", "WebRTC", "Stripe"],
   },
 ];
 
@@ -78,7 +64,7 @@ export const Projects = () => {
           color="text.secondary"
           sx={{ maxWidth: 600, mx: "auto", lineHeight: 1.6 }}
         >
-          Real-world applications built with the modern React ecosystem
+          Production work delivered in communication and healthcare domains
         </Typography>
       </Box>
 

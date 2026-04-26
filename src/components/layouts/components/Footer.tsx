@@ -8,7 +8,7 @@ import {
   Divider,
   Grid,
 } from "@mui/material";
-import { Instagram, LinkedIn, Twitter } from "@mui/icons-material";
+import { GitHub, LinkedIn } from "@mui/icons-material";
 import logo from "../../../../public/my-logo.png";
 
 export const Footer: React.FC = () => {
@@ -48,8 +48,8 @@ export const Footer: React.FC = () => {
               color="text.secondary"
               sx={{ lineHeight: 1.7 }}
             >
-              Building scalable, performant web applications with the modern
-              React ecosystem.
+              Frontend-focused software developer building scalable, accessible,
+              and high-performance applications with React and TypeScript.
             </Typography>
           </Grid>
 
@@ -60,10 +60,10 @@ export const Footer: React.FC = () => {
             </Typography>
             <Stack spacing={1}>
               {[
-                { label: "Work", href: "#work" },
-                { label: "Process", href: "#process" },
-                { label: "About", href: "#about" },
-                { label: "Contact", href: "#contact" },
+                { label: "About", href: "/about" },
+                { label: "Skills", href: "/skills" },
+                { label: "Projects", href: "/projects" },
+                { label: "Github", href: "/github" },
               ].map((link) => (
                 <Link
                   key={link.label}
@@ -92,18 +92,13 @@ export const Footer: React.FC = () => {
               {[
                 {
                   icon: <LinkedIn />,
-                  href: "https://linkedin.com",
+                  href: "https://www.linkedin.com/in/anuragvashist/",
                   label: "LinkedIn",
                 },
                 {
-                  icon: <Twitter />,
-                  href: "https://twitter.com",
-                  label: "Twitter",
-                },
-                {
-                  icon: <Instagram />,
-                  href: "https://instagram.com",
-                  label: "Instagram",
+                  icon: <GitHub />,
+                  href: "https://github.com/syncswithanurag",
+                  label: "GitHub",
                 },
               ].map((item) => (
                 <Link
@@ -182,12 +177,12 @@ export const Footer: React.FC = () => {
           }}
         >
           <Typography variant="body2" color="text.secondary">
-            © {currentYear} React Frontend Developer. All rights reserved.
+            © {currentYear} Anurag Vashist. All rights reserved.
           </Typography>
 
           <Stack direction="row" spacing={4}>
             <Link
-              href="#privacy"
+              href="mailto:anurag.syncs@gmail.com"
               underline="none"
               color="text.secondary"
               sx={{
@@ -195,10 +190,10 @@ export const Footer: React.FC = () => {
                 "&:hover": { color: "primary.main" },
               }}
             >
-              Privacy Policy
+              anurag.syncs@gmail.com
             </Link>
             <Link
-              href="#terms"
+              href="tel:+919592999947"
               underline="none"
               color="text.secondary"
               sx={{
@@ -206,7 +201,7 @@ export const Footer: React.FC = () => {
                 "&:hover": { color: "primary.main" },
               }}
             >
-              Terms of Service
+              +91 95929 99947
             </Link>
           </Stack>
         </Stack>

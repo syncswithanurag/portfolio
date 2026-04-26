@@ -1,37 +1,25 @@
 import React from "react";
 import { Box, Typography, Stack, useTheme } from "@mui/material";
-import { FileCopyRounded, GitHub, QrCode2, Rocket, YouTube } from "@mui/icons-material";
+import { Apartment, School, Verified } from "@mui/icons-material";
 
 const steps = [
   {
-    icon: FileCopyRounded,
-    title: "Requirements",
+    icon: Apartment,
+    title: "Bluebash Consulting Pvt Ltd",
     description:
-      "Analyze project requirements, create technical specifications, and plan architecture.",
+      "Software Developer (Jul 2023 - Present, Mohali). Built scalable frontend architecture, real-time calling workflows, secure payment integrations, and accessibility-first user experiences.",
   },
   {
-    icon: GitHub,
-    title: "Development",
+    icon: School,
+    title: "Escalon Business Services",
     description:
-      "Write clean, maintainable code following best practices with Git version control.",
+      "Software Developer Intern (Sep 2022 - Feb 2023, Mohali). Contributed React + TypeScript production features, REST API integration, bug fixes, and agile team delivery.",
   },
   {
-    icon: QrCode2,
-    title: "Implementation",
+    icon: Verified,
+    title: "Certifications",
     description:
-      "Build components, integrate APIs, manage state, and ensure responsive design.",
-  },
-  {
-    icon: YouTube,
-    title: "Testing",
-    description:
-      "Unit tests, integration tests, and cross-browser compatibility checks.",
-  },
-  {
-    icon: Rocket,
-    title: "Deployment",
-    description:
-      "CI/CD pipeline setup, performance optimization, and production deployment.",
+      "Frontend Developer (React) by HackerRank (Jul 2024) and Jira Fundamentals Badge by Atlassian (Nov 2022).",
   },
 ];
 

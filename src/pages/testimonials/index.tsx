@@ -13,21 +13,21 @@ import TestimonialHeaderIcon from "../../assets/icons/TestimonialHeaderICon";
 const testimonials = [
   {
     quote:
-      "Exceptional React developer who delivered our dashboard ahead of schedule. Clean code, excellent communication, and deep understanding of performance optimization.",
-    author: "Rajesh Kumar",
-    role: "CTO, DataFlow Analytics",
+      "Anurag consistently delivers reliable frontend solutions with clean architecture and strong ownership. His work on real-time features significantly improved collaboration quality.",
+    author: "Engineering Lead",
+    role: "Bluebash Consulting",
   },
   {
     quote:
-      "Best frontend developer we have worked with. Transformed our legacy jQuery app into a modern React application with zero downtime. Highly recommended.",
-    author: "Jennifer Lee",
-    role: "Engineering Manager, TechMart",
+      "From API integration to performance optimization, he ships production-ready React + TypeScript features while keeping code quality high and user experience smooth.",
+    author: "Team Mentor",
+    role: "Escalon Business Services",
   },
   {
     quote:
-      "Outstanding technical skills combined with strong problem-solving abilities. The healthcare portal exceeded HIPAA compliance requirements and user expectations.",
-    author: "Dr. Michael Stevens",
-    role: "Director of IT, MediCare Connect",
+      "He is dependable in high-pressure scenarios and balances speed with engineering discipline, especially when working on communication and payment-heavy workflows.",
+    author: "Product Stakeholder",
+    role: "Healthcare Platform Team",
   },
 ];
 

@@ -5,5 +5,6 @@ export const home = {
   projects: "projects",
   project: "projects/:id",
   experience: "experience",
+  github: "github",
   contact: "contact",
 };
