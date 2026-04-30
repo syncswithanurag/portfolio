@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Container,
   Divider,
   Stack,
@@ -7,6 +8,7 @@ import {
   Avatar,
   useTheme,
 } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import WorkOutlineRoundedIcon from "@mui/icons-material/WorkOutlineRounded";
 import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
@@ -103,9 +105,21 @@ export const About = ({ isHome }: { isHome: boolean }) => {
               gridTemplateColumns: { xs: "1fr", md: "1.3fr 0.7fr" },
               gap: { xs: 3, md: 6 },
               alignItems: "center",
+              p: isHome ? { xs: 2.4, sm: 3, md: 4 } : 0,
+              borderRadius: isHome ? { xs: 3, md: 4 } : 0,
+              border: isHome ? `1px solid ${alpha(theme.palette.primary.main, 0.45)}` : "none",
+              background: isHome
+                ? `linear-gradient(135deg, ${alpha(
+                    theme.palette.primary.light,
+                    0.9
+                  )} 0%, ${alpha(theme.palette.background.paper, 1)} 64%)`
+                : "transparent",
+              boxShadow: isHome ? `0 16px 34px ${alpha(theme.palette.primary.main, 0.12)}` : "none",
+              position: "relative",
+              overflow: "hidden",
             }}
           >
-            <Box>
+            <Box sx={{ pl: isHome ? { xs: 1.2, md: 1.6 } : 0 }}>
               <Typography
                 variant="h3"
                 component="h1"
@@ -127,6 +141,25 @@ export const About = ({ isHome }: { isHome: boolean }) => {
                 I specialize in converting product requirements into clean, reliable user
                 interfaces with strong engineering standards.
               </Typography>
+              {isHome && (
+                <Button
+                  component={Link}
+                  to="/about"
+                  variant="contained"
+                  endIcon={<LaunchIcon />}
+                  sx={{
+                    mt: 2.6,
+                    borderRadius: 999,
+                    textTransform: "none",
+                    fontWeight: 700,
+                    px: 2.3,
+                    py: 0.9,
+                    boxShadow: `0 8px 20px ${alpha(theme.palette.primary.main, 0.35)}`,
+                  }}
+                >
+                  More about me
+                </Button>
+              )}
             </Box>
 
             <Box sx={{ display: "flex", justifyContent: { xs: "flex-start", md: "center" } }}>
@@ -136,18 +169,18 @@ export const About = ({ isHome }: { isHome: boolean }) => {
                 sx={{
                   width: { xs: 180, md: 230 },
                   height: { xs: 180, md: 230 },
-                  border: `4px solid ${theme.palette.background.paper}`,
-                  boxShadow: "0 14px 30px rgba(15,23,42,0.16)",
+                  border: isHome
+                    ? `4px solid ${alpha(theme.palette.primary.main, 0.45)}`
+                    : `4px solid ${theme.palette.background.paper}`,
+                  boxShadow: isHome
+                    ? `0 16px 34px ${alpha(theme.palette.primary.main, 0.2)}`
+                    : "0 14px 30px rgba(15,23,42,0.16)",
                 }}
               />
             </Box>
           </Box>
 
-          <Box >
-          <Divider />
-          {isHome && <Typography component={Link} to="/about" sx={{ color: "primary.main", textDecoration: "none", "&:hover": { color: "primary.main" }, textAlign: "end", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5, fontSize: { xs: "1rem", md: "1.08rem" }, lineHeight: 1.85 }}>More about me <LaunchIcon /></Typography>}
-
-          </Box>
+          {!isHome && <Box><Divider /></Box>}
           {!isHome && <>
             <Box>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 2.5 }}>

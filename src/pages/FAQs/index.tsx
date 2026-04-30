@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Accordion,
   AccordionSummary,
@@ -6,90 +6,168 @@ import {
   Typography,
   Box,
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AddRoundedIcon from "@mui/icons-material/AddRounded";
+import RemoveRoundedIcon from "@mui/icons-material/RemoveRounded";
 
 const faqs = [
   {
-    question: "What technologies are you most experienced with?",
+    question: "What kind of projects do you usually work on?",
     answer:
-      "I primarily work with React, TypeScript, JavaScript (ES6+), Redux, Zustand, React Query, HTML5, and CSS3. I also use tooling such as Webpack, Babel, ESLint, Jest, and Storybook.",
+      "I primarily build modern web applications and frontend platforms using React and TypeScript. Most of my work focuses on scalable UI systems, performance, accessibility, and product experiences used by real customers.",
   },
   {
-    question: "Can you work with our existing codebase?",
+    question: "Are you available for freelance or contract projects?",
     answer:
-      "Absolutely! I have extensive experience jumping into existing codebases, understanding architecture, and making improvements. I follow existing code patterns and style guides to maintain consistency.",
+      "Yes, I am open to freelance, contract, and full-time opportunities. I usually align on scope, timeline, and communication rhythm early so deliveries stay predictable and transparent.",
   },
   {
-    question: "Do you work remotely or on-site?",
+    question: "Can you work with an existing codebase?",
     answer:
-      "I am open to remote and hybrid opportunities. I am currently based in Sonipat, Haryana and have worked with distributed teams using GitHub, agile workflows, and async collaboration practices.",
+      "Absolutely. I am comfortable onboarding into mature codebases, understanding existing architecture, and shipping improvements without disrupting current product workflows.",
   },
   {
-    question: "What is your typical availability?",
+    question: "How do you handle deadlines and project communication?",
     answer:
-      "I am available for full-time positions, contract work (part-time or full-time), and hourly consulting. For contracts, I prefer a minimum 3-month engagement to deliver meaningful value.",
+      "I break work into milestones, share regular updates, and raise risks early. This approach keeps stakeholders informed and helps ensure delivery timelines are realistic and consistent.",
   },
   {
-    question: "Do you do backend development as well?",
+    question: "Do you focus only on frontend, or full-stack as well?",
     answer:
-      "My core strength is frontend engineering, but I regularly work with backend teams and APIs including REST and GraphQL. I am comfortable owning integration-heavy frontend features end-to-end.",
+      "My core strength is frontend engineering, but I collaborate closely with backend teams and APIs every day. I can own end-to-end frontend delivery, including integration, testing, and production readiness.",
   },
   {
-    question: "How do you ensure code quality?",
+    question: "How can I contact you for opportunities or collaborations?",
     answer:
-      "I use ESLint, Jest, code reviews, and component-based architecture practices. I also focus on accessibility standards, performance profiling, and stable rollout of production features.",
-  },
-  {
-    question: "What is your notice period?",
-    answer:
-      "I am open to discussing timelines based on role type and project requirements. For best coordination, I prefer defining onboarding timelines during final interview stages.",
-  },
-  {
-    question: "Are you open to relocation?",
-    answer:
-      "I am open to discussing relocation for the right opportunity, particularly for roles with leading tech companies. This would depend on the location, role, and relocation support provided.",
+      "You can reach out through the contact section on this portfolio. Share a short project or role brief, and I will get back with availability, fit, and next steps.",
   },
 ];
 
 export const FAQ = () => {
+  const [expandedPanel, setExpandedPanel] = useState<string>("panel-1");
+
   return (
-    <Box component="section" sx={{ py: 10, bgcolor: "background.default" }}>
-      <Box sx={{ textAlign: "center", mb: 8 }}>
-        <Typography variant="h3" component="h2" gutterBottom>
+    <Box
+      component="section"
+      sx={{
+        py: { xs: 8, md: 11 },
+        px: { xs: 2, md: 3 },
+        bgcolor: "action.hover",
+      }}
+    >
+      <Box
+        sx={{
+          maxWidth: 980,
+          mx: "auto",
+          bgcolor: "#fff",
+          borderRadius: { xs: 4, md: "28px" },
+          px: { xs: 3, sm: 5, md: 8 },
+          py: { xs: 4, sm: 5, md: 6 },
+          boxShadow: "0 18px 42px rgba(15, 23, 42, 0.05)",
+        }}
+      >
+        <Typography
+          component="h2"
+          sx={{
+            fontSize: { xs: "2rem", md: "2.25rem" },
+            lineHeight: 1.15,
+            letterSpacing: "-0.02em",
+            fontWeight: 700,
+            color: "#111827",
+            textAlign: "center",
+            mb: 1.75,
+          }}
+        >
           Frequently Asked Questions
         </Typography>
         <Typography
-          variant="h6"
-          color="text.secondary"
-          maxWidth={600}
-          mx="auto"
+          sx={{
+            color: "#374151",
+            fontSize: { xs: "1rem", md: "1.08rem" },
+            lineHeight: 1.7,
+            maxWidth: 760,
+            textAlign: "center",
+            mx: "auto",
+            mb: { xs: 3, md: 4 },
+          }}
         >
-          Common questions from recruiters and hiring managers
+          A quick overview of common questions about my work style, project
+          experience, and collaboration preferences.
         </Typography>
-      </Box>
 
-      <Box maxWidth={800} mx="auto">
         {faqs.map((faq, index) => (
           <Accordion
             key={index}
+            disableGutters
+            square
+            elevation={0}
+            expanded={expandedPanel === `panel-${index}`}
+            onChange={(_, isExpanded) =>
+              setExpandedPanel(isExpanded ? `panel-${index}` : "")
+            }
             sx={{
-              borderRadius: 3,
-              mb: 2,
-              border: 1,
-              borderColor: "divider",
+              bgcolor: "transparent",
+              borderBottom: "1px solid #e7e7ee",
               "&:before": { display: "none" },
+              "&.Mui-expanded": { my: 0 },
             }}
           >
             <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
+              expandIcon={
+                <Box
+                  sx={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: "50%",
+                    bgcolor: "#0f173a",
+                    color: "#fff",
+                    display: "grid",
+                    placeItems: "center",
+                  }}
+                >
+                  {expandedPanel === `panel-${index}` ? (
+                    <RemoveRoundedIcon sx={{ fontSize: 18 }} />
+                  ) : (
+                    <AddRoundedIcon sx={{ fontSize: 18 }} />
+                  )}
+                </Box>
+              }
               aria-controls={`panel-${index}-content`}
               id={`panel-${index}-header`}
-              sx={{ py: 2 }}
+              sx={{
+                minHeight: { xs: 70, md: 78 },
+                px: 0,
+                py: 0.75,
+                "& .MuiAccordionSummary-content": {
+                  my: 0,
+                },
+                "&.Mui-expanded": {
+                  minHeight: { xs: 70, md: 78 },
+                },
+                "& .MuiAccordionSummary-expandIconWrapper": {
+                  mr: 2.25,
+                },
+              }}
             >
-              <Typography fontWeight="bold">{faq.question}</Typography>
+              <Typography
+                sx={{
+                  fontSize: { xs: "1.05rem", md: "1.1rem" },
+                  fontWeight: 600,
+                  color: "#111827",
+                  lineHeight: 1.35,
+                }}
+              >
+                {faq.question}
+              </Typography>
             </AccordionSummary>
-            <AccordionDetails sx={{ py: 2 }}>
-              <Typography color="text.secondary" lineHeight={1.7}>
+            <AccordionDetails sx={{ px: 0, pb: 4, pt: 0 }}>
+              <Typography
+                sx={{
+                  color: "#4b5563",
+                  lineHeight: 1.7,
+                  fontSize: "1rem",
+                  maxWidth: 720,
+                }}
+              >
                 {faq.answer}
               </Typography>
             </AccordionDetails>
