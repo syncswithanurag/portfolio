@@ -11,7 +11,7 @@ export const Hero: React.FC = () => {
       mt={-1}
       sx={{
         position: "relative",
-        minHeight: "100vh",
+        minHeight: "84vh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -165,6 +165,7 @@ export const Hero: React.FC = () => {
           </Button>
         </Stack>
       </Container>
+      
     </Box>
   );
 };

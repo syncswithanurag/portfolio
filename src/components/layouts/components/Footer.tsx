@@ -8,7 +8,7 @@ import {
   Divider,
   Grid,
 } from "@mui/material";
-import { GitHub, LinkedIn } from "@mui/icons-material";
+import { EmailOutlined, GitHub, LinkedIn } from "@mui/icons-material";
 import logo from "../../../../public/my-logo.png";
 
 export const Footer: React.FC = () => {
@@ -98,6 +98,11 @@ export const Footer: React.FC = () => {
                 {
                   icon: <GitHub />,
                   href: "https://github.com/syncswithanurag",
+                  label: "GitHub",
+                },
+                {
+                  icon: <EmailOutlined />,
+                  href: "mailto:anurag.syncs@gmail.com",
                   label: "GitHub",
                 },
               ].map((item) => (

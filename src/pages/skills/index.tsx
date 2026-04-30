@@ -1,38 +1,47 @@
-import {
-  Box,
-  Typography,
-  Card,
-  CardContent,
-  Stack,
-  useTheme,
-  Grid,
-} from "@mui/material";
-import { LayersOutlined, QrCode2, Security, ZoomInMap } from "@mui/icons-material";
+import { Box, Container, Typography, useTheme } from "@mui/material";
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import BuildRoundedIcon from "@mui/icons-material/BuildRounded";
+import SecurityRoundedIcon from "@mui/icons-material/SecurityRounded";
+import SpeedRoundedIcon from "@mui/icons-material/SpeedRounded";
 
-const services = [
+const skillsByCategory = [
   {
-    icon: QrCode2,
-    title: "React + TypeScript Development",
-    description:
-      "Building scalable and maintainable applications with React, TypeScript, Redux, Zustand, and React Query.",
+    category: "Frontend Technologies",
+    icon: CodeRoundedIcon,
+    skills: [
+      "React",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "HTML5",
+      "CSS3",
+      "Redux",
+      "Zustand",
+    ],
   },
   {
-    icon: LayersOutlined,
-    title: "Tooling & Frontend Architecture",
-    description:
-      "Hands-on with Webpack, Babel, ESLint, Jest, Storybook, Microfrontend patterns, and Module Federation.",
+    category: "Tools & Frameworks",
+    icon: BuildRoundedIcon,
+    skills: ["Webpack", "Babel", "ESLint", "Jest", "Storybook"],
   },
   {
-    icon: Security,
-    title: "API Integration & Security",
-    description:
-      "Working with REST and GraphQL APIs while applying XSS/CSRF prevention and production monitoring with Sentry.",
+    category: "APIs & Security",
+    icon: SecurityRoundedIcon,
+    skills: [
+      "XSS Prevention",
+      "CSRF Prevention",
+      "RESTful API",
+      "GraphQL",
+      "Sentry",
+    ],
   },
   {
-    icon: ZoomInMap,
-    title: "Performance & Accessibility",
-    description:
-      "Performance profiling, browser debugging, lazy loading, and WCAG-focused implementations for inclusive UX.",
+    category: "Performance & Accessibility",
+    icon: SpeedRoundedIcon,
+    skills: [
+      "Browser Debugging",
+      "Performance Profiling",
+      "Accessibility Standards (WCAG)",
+    ],
   },
 ];
 
@@ -43,105 +52,154 @@ export const Skills = () => {
     <Box
       component="section"
       sx={{
-        py: { xs: 8, md: 12 },
+        py: { xs: 8, md: 10 },
         bgcolor: "background.default",
       }}
     >
-      <Box sx={{ textAlign: "center", mb: 10 }}>
-        <Typography
-          variant="h3"
-          component="h2"
-          sx={{
-            mb: 2,
-            fontWeight: 700,
-            animation: "slideUp 0.6s ease",
-          }}
-        >
-          Technical Expertise
-        </Typography>
-
-        <Typography
-          variant="h6"
-          color="text.secondary"
-          sx={{
-            maxWidth: 600,
-            mx: "auto",
-            lineHeight: 1.6,
-          }}
-        >
-          Core frontend capabilities built across real production products
-        </Typography>
-      </Box>
-
-      <Grid
-        container
-        spacing={4}
-        justifyContent="center"
-        sx={{ maxWidth: 1000, mx: "auto" }}
-      >
-        {services.map((service, index) => (
-          <Grid
-            size={{ xs: 12, md: 6 }}
-            key={service.title}
-            sx={{
-              animation: `fadeInUp 0.5s ease ${index * 0.1}s both`,
-            }}
-          >
-            <Card
-              variant="outlined"
+      <Container maxWidth="lg">
+        <Box sx={{ maxWidth: 1000, mx: "auto" }}>
+          <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
+            <Typography
+              variant="h3"
+              component="h2"
               sx={{
-                borderRadius: 4,
-                borderColor: "divider",
-                backgroundColor: "background.paper",
-                transition: "all 0.4s ease",
-                "&:hover": {
-                  transform: "translateY(-6px)",
-                  boxShadow: theme.shadows[6],
-                },
+                mb: 2,
+                fontWeight: 700,
+                fontSize: { xs: "2rem", md: "2.6rem" },
+                lineHeight: 1.2,
+                animation: "fadeInUp 0.5s ease both",
               }}
             >
-              <CardContent>
-                <Stack direction="column" spacing={2} alignItems="flex-start">
+              Skills
+            </Typography>
+
+            <Typography
+              color="text.secondary"
+              sx={{
+                maxWidth: 620,
+                mx: "auto",
+                fontSize: { xs: "1rem", md: "1.06rem" },
+                lineHeight: 1.8,
+              }}
+            >
+              Core frontend capabilities and engineering practices used in
+              production-grade applications.
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "repeat(2, minmax(0, 1fr))",
+              },
+              gap: 2,
+            }}
+          >
+            {skillsByCategory.map((item, index) => (
+              <Box
+                key={item.category}
+                sx={{
+                  p: { xs: 2, md: 2.4 },
+                  border: `1px solid ${theme.palette.divider}`,
+                  backgroundColor: "background.paper",
+                  backgroundImage: `linear-gradient(180deg, ${theme.palette.primary.main}0D 0%, transparent 42%)`,
+                  animation: `fadeInUp 0.45s ease ${index * 0.08}s both`,
+                  transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
+                  borderRadius: 2.5,
+                  boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
+                  "&:hover": {
+                    transform: "translateY(-4px)",
+                    boxShadow: "0 14px 30px rgba(15, 23, 42, 0.12)",
+                    borderColor: `${theme.palette.primary.main}55`,
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.1,
+                    mb: 1.6,
+                  }}
+                >
                   <Box
                     sx={{
-                      width: 56,
-                      height: 56,
-                      borderRadius: 3,
-                      backgroundColor: `${theme.palette.primary.main}1A`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      transition: "transform 0.3s ease",
-                      "&:hover": { transform: "scale(1.1)" },
+                      width: 34,
+                      height: 34,
+                      borderRadius: "10px",
+                      display: "grid",
+                      placeItems: "center",
+                      bgcolor: "primary.light",
+                      color: "primary.main",
+                      border: (paletteTheme) =>
+                        `1px solid ${paletteTheme.palette.primary.main}66`,
                     }}
                   >
-                    <service.icon />
+                    <item.icon sx={{ fontSize: 19 }} />
                   </Box>
-
-                  <Typography variant="h5" fontWeight={700}>
-                    {service.title}
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontWeight: 700,
+                      fontSize: { xs: "1rem", md: "1.05rem" },
+                      lineHeight: 1.4,
+                      color: "text.primary",
+                    }}
+                  >
+                    {item.category}
                   </Typography>
+                </Box>
 
-                  <Typography variant="body1" color="text.secondary">
-                    {service.description}
-                  </Typography>
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: 1,
+                    alignItems: "flex-start",
+                  }}
+                >
+                  {item.skills.map((skill) => (
+                    <Box
+                      key={skill}
+                      component="span"
+                      sx={{
+                        px: 1.4,
+                        py: 0.55,
+                        borderRadius: 999,
+                        bgcolor: "primary.light",
+                        color: "primary.main",
+                        border: (paletteTheme) =>
+                          `1px solid ${paletteTheme.palette.primary.main}`,
+                        fontSize: { xs: "0.78rem", md: "0.83rem" },
+                        fontWeight: 600,
+                        lineHeight: 1.35,
+                        letterSpacing: 0.1,
+                        transition:
+                          "transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease",
+                        boxShadow: "0 2px 7px rgba(15,23,42,0.08)",
+                        "&:hover": {
+                          transform: "translateY(-1px)",
+                          opacity: 0.96,
+                          boxShadow: "0 5px 14px rgba(15,23,42,0.14)",
+                        },
+                      }}
+                    >
+                      {skill}
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </Container>
 
-      {/* Animations */}
       <style>
         {`
-          @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-
           @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
           }
         `}

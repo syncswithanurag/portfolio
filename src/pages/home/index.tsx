@@ -6,16 +6,18 @@ import { Projects } from '../projects';
 import { Skills } from '../skills'
 import { Testimonials } from '../testimonials';
 import { Hero } from './components/Hero'
+import { SkillsTicker } from './components/SkillsTicker';
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Skills />
-      <Experiences/>
-      <Projects/>
+      <SkillsTicker />
+      {/* <Skills /> */}
+      {/* <Experiences/> */}
+      <Projects isHome={true}/>
       <Testimonials/>
-      <About/>
+      <About isHome={true}/>
       <FAQ/>
       <Contact/>
     </>

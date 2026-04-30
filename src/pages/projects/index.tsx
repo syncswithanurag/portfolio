@@ -8,9 +8,11 @@ import {
   Stack,
   CardMedia,
   useTheme,
+  Divider,
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import LaunchIcon from '@mui/icons-material/Launch';
 
 const projects = [
   {
@@ -43,7 +45,7 @@ const projects = [
   },
 ];
 
-export const Projects = () => {
+export const Projects = ({ isHome }: { isHome?: boolean }) => {
   const theme = useTheme();
 
   return (
@@ -187,6 +189,12 @@ export const Projects = () => {
           </Grid>
         ))}
       </Stack>
+      {isHome && (
+        <Box mx='8%' mt={8} >
+          <Divider />
+          <Typography component={Link} to="/projects" sx={{ color: "primary.main", textDecoration: "none", "&:hover": { color: "primary.main" }, textAlign: "end", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5, fontSize: { xs: "1rem", md: "1.08rem" }, lineHeight: 1.85 }}>More projects <LaunchIcon /></Typography>
+        </Box>
+      )}
 
       {/* Animations */}
       <style>
