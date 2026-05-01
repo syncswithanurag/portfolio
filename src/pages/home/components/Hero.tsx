@@ -1,10 +1,56 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Button, Container, Typography, Stack } from "@mui/material";
 import heroImage from "../../../assets/images/hero-image.jpg";
 import { ArrowRight } from "@mui/icons-material";
 import { Link as RouterLink } from "react-router-dom";
 
 export const Hero: React.FC = () => {
+  const roles = useMemo(
+    () => ["Software Developer", "Forntend Developer", "React Developer"],
+    []
+  );
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedRole, setTypedRole] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+    const isDoneTyping = typedRole.length === currentRole.length;
+    const isDoneDeleting = typedRole.length === 0;
+
+    const pauseAfterTypingMs = 1200;
+    const typingSpeedMs = 85;
+    const deletingSpeedMs = 45;
+
+    const timeoutId = window.setTimeout(
+      () => {
+        if (!isDeleting) {
+          if (!isDoneTyping) {
+            setTypedRole(currentRole.slice(0, typedRole.length + 1));
+          } else {
+            setIsDeleting(true);
+          }
+          return;
+        }
+
+        if (!isDoneDeleting) {
+          setTypedRole(currentRole.slice(0, typedRole.length - 1));
+          return;
+        }
+
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+      },
+      !isDeleting && isDoneTyping
+        ? pauseAfterTypingMs
+        : isDeleting
+        ? deletingSpeedMs
+        : typingSpeedMs
+    );
+
+    return () => window.clearTimeout(timeoutId);
+  }, [typedRole, isDeleting, roleIndex, roles]);
+
   return (
     <Box
       component="section"
@@ -87,41 +133,45 @@ export const Hero: React.FC = () => {
         <Typography
           variant="h2"
           sx={{
-            fontSize: { xs: "2.5rem", md: "3.5rem" },
+            fontSize: { xs: "1.9rem", md: "2.6rem" },
             mb: 2,
-            fontWeight: 600,
-            lineHeight: 1.2,
-            mt: 0, // no margin-top
+            fontWeight: 400,
+            lineHeight: 1.3,
           }}
         >
-          Building{" "}
-          <Box component="span" sx={{ fontStyle: "italic", fontWeight: 300 }}>
-            scalable
-          </Box>{" "}
-          frontend systems
+          Turning{" "}
+          ideas into clean,
           <br />
-          with{" "}
-          <Box component="span" sx={{ color: "primary.main" }}>
-            React + TypeScript
+          scalable interfaces as a{" "}
+          <Box
+            component="span"
+            sx={{
+              color: "primary.main",
+              fontWeight: 600,
+              display: "inline-flex",
+              alignItems: "baseline",
+              minWidth: { xs: "12ch", md: "18ch" },
+              transform: "translateY(0.08em)",
+            }}
+          >
+            <Box component="span">{typedRole}</Box>
+            <Box
+              component="span"
+              aria-hidden
+              sx={{
+                ml: 0.2,
+                animation: "blinkCursor 1s step-end infinite",
+                "@keyframes blinkCursor": {
+                  "0%, 50%": { opacity: 1 },
+                  "50.01%, 100%": { opacity: 0 },
+                },
+              }}
+            >
+              |
+            </Box>
           </Box>
         </Typography>
 
-        {/* Subtitle */}
-        <Typography
-          variant="h6"
-          sx={{
-            color: "text.secondary",
-            maxWidth: 600,
-            mx: "auto",
-            mb: 5,
-            fontWeight: 300,
-            mt: 0, // no top margin
-          }}
-        >
-          Software Developer at Bluebash Consulting with 3+ years of experience
-          delivering high-performance, accessible, and user-centric products for
-          global users.
-        </Typography>
 
         {/* Buttons */}
         <Stack
@@ -129,7 +179,7 @@ export const Hero: React.FC = () => {
           spacing={2}
           justifyContent="center"
           alignItems="center"
-          sx={{ mt: 0 }}
+          sx={{ mt: 5 }}
         >
           <Button
             component={RouterLink}
