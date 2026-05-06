@@ -14,7 +14,7 @@ import { ArrowBack } from "@mui/icons-material";
 import { projects } from "../data";
 
 const sectionSx = {
-  py: 10,
+  py: { xs: 6, sm: 8, md: 10 },
 };
 const containerSx = {
   maxWidth: "1200px",
@@ -53,8 +53,8 @@ const ProjectDetail = () => {
       {/* Hero Section */}
       <Box
         sx={{
-          pt: { xs: 8, md: 12 },
-          pb: { xs: 4, md: 7 },
+          pt: { xs: 7, sm: 9, md: 12 },
+          pb: { xs: 4, sm: 5, md: 7 },
           bgcolor: "action.hover",
         }}
       >
@@ -75,14 +75,15 @@ const ProjectDetail = () => {
 
           <Typography
             sx={{
-              fontSize: { xs: "2rem", md: "3rem" },
+              fontSize: { xs: "1.85rem", sm: "2.3rem", md: "3rem" },
               fontWeight: 700,
-              mb: 3,
+              mb: { xs: 2, sm: 3 },
+              lineHeight: 1.25,
             }}
           >
             {project.title}
           </Typography>
-          <Typography color="text.secondary" sx={{ fontSize: 18, mb: 5 }}>
+          <Typography color="text.secondary" sx={{ fontSize: { xs: 15, sm: 17, md: 18 }, mb: { xs: 3, sm: 5 } }}>
             {project.client} • {project.year}
           </Typography>
 
@@ -98,7 +99,7 @@ const ProjectDetail = () => {
               component="img"
               src={project.image}
               alt={project.title}
-              sx={{ width: "100%", aspectRatio: "16/9", objectFit: "cover" }}
+              sx={{ width: "100%", aspectRatio: { xs: "4/3", sm: "16/9" }, objectFit: "cover" }}
             />
           </Box>
         </Container>
@@ -107,7 +108,7 @@ const ProjectDetail = () => {
       {/* Description */}
       <Box sx={sectionSx}>
         <Container sx={{ ...containerSx, maxWidth: "800px" }}>
-          <Typography variant="h4" fontWeight={700} mb={3}>
+          <Typography variant="h4" fontWeight={700} mb={3} sx={{ fontSize: { xs: "1.45rem", sm: "1.9rem", md: "2.1rem" } }}>
             Description
           </Typography>
           <Stack spacing={2}>
@@ -115,7 +116,7 @@ const ProjectDetail = () => {
               <Typography
                 key={paragraph}
                 color="text.secondary"
-                sx={{ fontSize: 18, lineHeight: 1.8 }}
+                sx={{ fontSize: { xs: 15.5, sm: 17, md: 18 }, lineHeight: 1.8 }}
               >
                 {paragraph}
               </Typography>
@@ -127,7 +128,7 @@ const ProjectDetail = () => {
       {/* Technologies */}
       <Box sx={sectionSx}>
         <Container sx={{ ...containerSx, maxWidth: "800px" }}>
-          <Typography variant="h4" fontWeight={700} mb={5}>
+          <Typography variant="h4" fontWeight={700} mb={{ xs: 3, sm: 5 }} sx={{ fontSize: { xs: "1.45rem", sm: "1.9rem", md: "2.1rem" } }}>
             Technologies Used
           </Typography>
           <Stack direction="row" flexWrap="wrap" gap={1.5} useFlexGap>
@@ -150,12 +151,12 @@ const ProjectDetail = () => {
       {/* Features Worked On */}
       <Box sx={{ ...sectionSx, bgcolor: "action.hover" }}>
         <Container sx={{ ...containerSx, maxWidth: "800px" }}>
-          <Typography variant="h4" fontWeight={700} mb={5}>
+          <Typography variant="h4" fontWeight={700} mb={{ xs: 3, sm: 5 }} sx={{ fontSize: { xs: "1.45rem", sm: "1.9rem", md: "2.1rem" } }}>
             Features Worked On
           </Typography>
-          <Stack component="ul" spacing={1.5} sx={{ pl: 2.5, m: 0 }}>
+          <Stack component="ul" spacing={1.2} sx={{ pl: { xs: 2.2, sm: 2.5 }, m: 0 }}>
             {project.featuresWorkedOn.map((feature) => (
-              <Typography component="li" key={feature} fontSize={17} color="text.secondary">
+              <Typography component="li" key={feature} sx={{ fontSize: { xs: 15.5, sm: 16.5, md: 17 }, lineHeight: 1.7 }} color="text.secondary">
                 {feature}
               </Typography>
             ))}

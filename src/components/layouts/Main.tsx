@@ -8,7 +8,7 @@ export default function Main(props: {children : ReactNode}) {
   return (
     <Box>
       <Navbar />
-      <Box mt={9}>{children}</Box>
+      <Box mt={{ xs: 8, sm: 9 }}>{children}</Box>
       <Footer/>
     </Box>
   );

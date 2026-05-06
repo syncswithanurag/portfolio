@@ -50,19 +50,26 @@ export const Navbar: React.FC = () => {
         color: "text.primary",
       }}
     >
-      <Toolbar sx={{ justifyContent: "space-between" }}>
+      <Toolbar
+        sx={{
+          justifyContent: "space-between",
+          minHeight: { xs: 64, sm: 72 },
+          px: { xs: 1.5, sm: 2.5, md: 3.5 },
+        }}
+      >
         {/* Logo */}
-        <Box display='flex' flexDirection='row' alignItems='center' gap={0.3}>
+        <Box display='flex' flexDirection='row' alignItems='center' gap={{ xs: 0.6, sm: 0.8 }}>
           <img src={logo} width={35} height={35} />
           <Typography
             component={Link}
             color="black"
-            mb={0.8}
+            mb={{ xs: 0.3, sm: 0.5 }}
             to="/"
             variant="h6"
             sx={{
               fontWeight: "bold",
               textDecoration: "none",
+              fontSize: { xs: "1rem", sm: "1.15rem" },
             }}
           >
             portfolio.anurags
@@ -74,7 +81,7 @@ export const Navbar: React.FC = () => {
           sx={{
             display: { xs: "none", md: "flex" },
             alignItems: "center",
-            gap: 3,
+            gap: 2.5,
           }}
         >
           {navItems.map((item) => (
@@ -83,6 +90,7 @@ export const Navbar: React.FC = () => {
               component={Link}
               to={item.path}
               sx={{
+                fontSize: "0.95rem",
                 fontWeight: isActive(item.path) ? 550 : 500,
                 textDecoration: "none",
                 borderRadius: "20px",
@@ -114,7 +122,7 @@ export const Navbar: React.FC = () => {
         <IconButton
           color="inherit"
           onClick={handleDrawerToggle}
-          sx={{ display: { md: "none" } }}
+          sx={{ display: { md: "none" }, p: 0.75 }}
         >
           {mobileOpen ? <CloseIcon /> : <MenuIcon />}
         </IconButton>
@@ -128,9 +136,9 @@ export const Navbar: React.FC = () => {
         PaperProps={{
           sx: {
             backgroundColor: "background.paper",
-            pt: 8,
+            pt: { xs: 8, sm: 9 },
             pb: 4,
-            px: 2,
+            px: { xs: 2, sm: 3 },
           },
         }}
       >

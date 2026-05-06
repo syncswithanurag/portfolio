@@ -22,31 +22,32 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
     <Box
       component="section"
       sx={{
-        py: { xs: 8, md: 12 },
+        py: { xs: 7, sm: 9, md: 12 },
+        px: { xs: 2, sm: 3, md: 4 },
         bgcolor: "background.default",
       }}
     >
       {/* Header */}
-      <Box textAlign="center" mb={10} sx={{ animation: "slideUp 0.6s ease" }}>
-        <Typography variant="h3" fontWeight={700} mb={2}>
+      <Box textAlign="center" mb={{ xs: 6, sm: 8, md: 10 }} sx={{ animation: "slideUp 0.6s ease" }}>
+        <Typography variant="h3" fontWeight={700} mb={2} sx={{ fontSize: { xs: "1.8rem", sm: "2.2rem", md: "3rem" } }}>
           Featured Projects
         </Typography>
         <Typography
           variant="h6"
           color="text.secondary"
-          sx={{ maxWidth: 600, mx: "auto", lineHeight: 1.6 }}
+          sx={{ maxWidth: 600, mx: "auto", lineHeight: 1.6, fontSize: { xs: "1rem", sm: "1.1rem" } }}
         >
           Production work delivered in communication and healthcare domains
         </Typography>
       </Box>
 
       {/* Projects List */}
-      <Stack spacing={16} sx={{ maxWidth: 1200, mx: "auto" }}>
+      <Stack spacing={{ xs: 8, sm: 10, md: 14 }} sx={{ maxWidth: 1200, mx: "auto" }}>
         {projects.map((project, index) => (
           <Grid
             key={project.id}
             container
-            spacing={6}
+            spacing={{ xs: 3.5, sm: 4.5, md: 6 }}
             alignItems={isHome ? "stretch" : "center"}
             direction={index % 2 === 1 ? "row-reverse" : "row"}
           >
@@ -56,7 +57,7 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
                 sx={{
                   position: "relative",
                   overflow: "hidden",
-                  borderRadius: 6,
+                  borderRadius: { xs: 3, sm: 4, md: 6 },
                   width: "100%",
                   flex: 1,
                   aspectRatio: { xs: "1 / 1", md: isHome ? "auto" : "1 / 1" },
@@ -83,15 +84,15 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
             {/* Content Section */}
             <Grid size={{ xs: 12, md: 6 }}>
               {/* Title & Info */}
-              <Typography variant="h4" fontWeight={700} mb={0.5}>
+              <Typography variant="h4" fontWeight={700} mb={0.5} sx={{ fontSize: { xs: "1.4rem", sm: "1.8rem", md: "2.1rem" } }}>
                 {project.title}
               </Typography>
-              <Typography variant="body2" color="text.secondary" mb={4}>
+              <Typography variant="body2" color="text.secondary" mb={{ xs: 2.5, sm: 4 }}>
                 {project.client} · {project.year}
               </Typography>
 
               {/* Description / Technologies / Features */}
-              <Stack spacing={3} mb={5}>
+              <Stack spacing={{ xs: 2.5, sm: 3 }} mb={{ xs: 4, sm: 5 }}>
                 <Box>
                   <Typography variant="subtitle1" fontWeight={700} mb={1}>
                     Description
@@ -101,7 +102,7 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
                       ? project.description.slice(0, 1)
                       : project.description
                     ).map((paragraph) => (
-                      <Typography key={paragraph} color="text.secondary">
+                      <Typography key={paragraph} color="text.secondary" sx={{ fontSize: { xs: "0.95rem", sm: "1rem" }, lineHeight: 1.75 }}>
                         {paragraph}
                       </Typography>
                     ))}
@@ -133,12 +134,12 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
                   <Typography variant="subtitle1" fontWeight={700} mb={1}>
                     Features Worked On
                   </Typography>
-                  <Stack component="ul" spacing={1} sx={{ pl: 2.5, m: 0 }}>
+                  <Stack component="ul" spacing={1} sx={{ pl: { xs: 2.2, sm: 2.5 }, m: 0 }}>
                     {(isHome
                       ? project.featuresWorkedOn.slice(0, 3)
                       : project.featuresWorkedOn
                     ).map((feature) => (
-                      <Typography component="li" key={feature} color="text.secondary">
+                      <Typography component="li" key={feature} color="text.secondary" sx={{ fontSize: { xs: "0.95rem", sm: "1rem" }, lineHeight: 1.65 }}>
                         {feature}
                       </Typography>
                     ))}
@@ -158,6 +159,9 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
                   alignItems: "center",
                   gap: 1,
                   fontWeight: 600,
+                  px: { xs: 2.2, sm: 2.6 },
+                  py: { xs: 0.8, sm: 1 },
+                  fontSize: { xs: "0.9rem", sm: "0.96rem" },
                 }}
               >
                 {isHome ? "Know More" : "View Case Study"}
@@ -168,9 +172,9 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
         ))}
       </Stack>
       {isHome && (
-        <Box mx='8%' mt={8} >
+        <Box mx={{ xs: 0, sm: "2%", md: "8%" }} mt={{ xs: 5, sm: 8 }} >
           <Divider />
-          <Typography component={Link} to="/projects" sx={{ color: "primary.main", textDecoration: "none", "&:hover": { color: "primary.main" }, textAlign: "end", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5, fontSize: { xs: "1rem", md: "1.08rem" }, lineHeight: 1.85 }}>More projects <LaunchIcon /></Typography>
+          <Typography component={Link} to="/projects" sx={{ color: "primary.main", textDecoration: "none", "&:hover": { color: "primary.main" }, textAlign: "end", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 0.5, fontSize: { xs: "0.95rem", sm: "1rem", md: "1.08rem" }, lineHeight: 1.85 }}>More projects <LaunchIcon fontSize="small" /></Typography>
         </Box>
       )}
 

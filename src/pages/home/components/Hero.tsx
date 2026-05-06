@@ -64,12 +64,12 @@ export const Hero: React.FC = () => {
       mt={-1}
       sx={{
         position: "relative",
-        minHeight: "84vh",
+        minHeight: { xs: "78vh", sm: "82vh", md: "84vh" },
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        py: 0,
+        py: { xs: 3, sm: 2, md: 0 },
       }}
     >
       {/* Background image */}
@@ -97,7 +97,7 @@ export const Hero: React.FC = () => {
             from: { opacity: 0, transform: "translateY(20px)" },
             to: { opacity: 1, transform: "translateY(0)" },
           },
-          p: 0,
+          px: { xs: 2, sm: 3, md: 0 },
         }}
       >
         {/* Top badge */}
@@ -111,12 +111,12 @@ export const Hero: React.FC = () => {
             color: "primary.contrastText",
             opacity: 0.9,
             borderRadius: "9999px",
-            py: 0.75,
-            px: 2,
-            fontSize: "0.875rem",
+            py: { xs: 0.65, sm: 0.75 },
+            px: { xs: 1.5, sm: 2 },
+            fontSize: { xs: "0.78rem", sm: "0.875rem" },
             fontWeight: 500,
             display: "inline-flex",
-            mb: 4, // slight bottom margin only
+            mb: { xs: 3, sm: 4 }, // slight bottom margin only
             mt: 0, // removed top margin
           }}
         >
@@ -140,7 +140,7 @@ export const Hero: React.FC = () => {
         <Typography
           variant="h2"
           sx={{
-            fontSize: { xs: "1.9rem", md: "2.6rem" },
+            fontSize: { xs: "1.6rem", sm: "1.95rem", md: "2.6rem" },
             mb: 2,
             fontWeight: 400,
             lineHeight: 1.3,
@@ -157,7 +157,7 @@ export const Hero: React.FC = () => {
               fontWeight: 600,
               display: "inline-flex",
               alignItems: "baseline",
-              minWidth: { xs: "12ch", md: "18ch" },
+              minWidth: { xs: "10ch", sm: "12ch", md: "18ch" },
               transform: "translateY(0.08em)",
             }}
           >
@@ -186,7 +186,7 @@ export const Hero: React.FC = () => {
           spacing={2}
           justifyContent="center"
           alignItems="center"
-          sx={{ mt: 5 }}
+          sx={{ mt: { xs: 4, sm: 5 }, width: "100%" }}
         >
           <Button
             component={RouterLink}
@@ -197,8 +197,10 @@ export const Hero: React.FC = () => {
             sx={{
               borderRadius: "9999px",
               textTransform: "none",
-              fontSize: "1rem",
-              px: 4,
+              fontSize: { xs: "0.95rem", sm: "1rem" },
+              px: { xs: 3.2, sm: 4 },
+              width: { xs: "100%", sm: "auto" },
+              maxWidth: { xs: 280, sm: "none" },
               transition: "transform 0.3s",
               "&:hover": { transform: "translateX(4px)" },
             }}
@@ -212,8 +214,10 @@ export const Hero: React.FC = () => {
             sx={{
               borderRadius: "9999px",
               textTransform: "none",
-              fontSize: "1rem",
-              px: 4,
+              fontSize: { xs: "0.95rem", sm: "1rem" },
+              px: { xs: 3.2, sm: 4 },
+              width: { xs: "100%", sm: "auto" },
+              maxWidth: { xs: 280, sm: "none" },
             }}
           >
             Download resume

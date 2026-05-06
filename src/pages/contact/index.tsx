@@ -50,28 +50,28 @@ export const Contact = () => {
   return (
     <Box
       component="section"
-      sx={{ py: 10, bgcolor: theme.palette.action.hover }}
+      sx={{ py: { xs: 6, sm: 8, md: 10 }, px: { xs: 2, sm: 3, md: 0 }, bgcolor: theme.palette.action.hover }}
     >
       <Container maxWidth="lg">
         {/* Heading */}
-        <Box textAlign="center" mb={8}>
-          <Typography variant="h3" gutterBottom>
+        <Box textAlign="center" mb={{ xs: 5, sm: 8 }}>
+          <Typography variant="h3" gutterBottom sx={{ fontSize: { xs: "1.8rem", sm: "2.2rem", md: "3rem" } }}>
             Let us connect
           </Typography>
           <Typography
             variant="h6"
             color="text.secondary"
-            sx={{ maxWidth: 600, mx: "auto" }}
+            sx={{ maxWidth: 650, mx: "auto", fontSize: { xs: "1rem", sm: "1.1rem" }, lineHeight: 1.7 }}
           >
             Open to frontend and product engineering opportunities. If you are
             hiring or collaborating on a product, I would love to connect.
           </Typography>
         </Box>
 
-        <Grid container spacing={6}>
+        <Grid container spacing={{ xs: 4, sm: 5, md: 6 }}>
           {/* Contact Form */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Stack component="form" spacing={3} onSubmit={handleSubmit}>
+            <Stack component="form" spacing={{ xs: 2.2, sm: 3 }} onSubmit={handleSubmit}>
               <TextField
                 fullWidth
                 label="Your Name"
@@ -109,7 +109,7 @@ export const Contact = () => {
                 variant="contained"
                 size="large"
                 type="submit"
-                sx={{ borderRadius: "50px" }}
+                sx={{ borderRadius: "50px", py: { xs: 1.1, sm: 1.3 }, fontSize: { xs: "0.95rem", sm: "1rem" } }}
               >
                 Send message
               </Button>
@@ -118,13 +118,13 @@ export const Contact = () => {
 
           {/* Contact Info */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Stack spacing={4}>
+            <Stack spacing={{ xs: 3, sm: 4 }}>
               {/* Contact Cards */}
               <Paper
                 elevation={2}
-                sx={{ p: 4, borderRadius: 4, bgcolor: "background.default" }}
+                sx={{ p: { xs: 2.2, sm: 4 }, borderRadius: { xs: 3, sm: 4 }, bgcolor: "background.default" }}
               >
-                <Typography variant="h5" mb={3}>
+                <Typography variant="h5" mb={3} sx={{ fontSize: { xs: "1.25rem", sm: "1.45rem" } }}>
                   Get in touch
                 </Typography>
 
@@ -132,7 +132,7 @@ export const Contact = () => {
                   <Stack
                     direction="row"
                     spacing={2}
-                    alignItems="center"
+                    alignItems="flex-start"
                     component="a"
                     href="mailto:anurag.syncs@gmail.com"
                     sx={{
@@ -144,11 +144,11 @@ export const Contact = () => {
                     <Avatar sx={{ color: "primary", bgcolor: "primary.light" }}>
                       <Mail color="primary" />
                     </Avatar>
-                    <Box>
+                    <Box sx={{ minWidth: 0 }}>
                       <Typography variant="body2" color="black">
                         Email
                       </Typography>
-                      <Typography variant="body1">
+                      <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
                         anurag.syncs@gmail.com
                       </Typography>
                     </Box>
@@ -157,7 +157,7 @@ export const Contact = () => {
                   <Stack
                     direction="row"
                     spacing={2}
-                    alignItems="center"
+                    alignItems="flex-start"
                     component="a"
                     href="tel:+919592999947"
                     sx={{
@@ -169,7 +169,7 @@ export const Contact = () => {
                     <Avatar sx={{ bgcolor: "primary.light" }}>
                       <Phone color="primary" />
                     </Avatar>
-                    <Box>
+                    <Box sx={{ minWidth: 0 }}>
                       <Typography variant="body2" color="black">
                         Phone
                       </Typography>
@@ -180,7 +180,7 @@ export const Contact = () => {
                   <Stack
                     direction="row"
                     spacing={2}
-                    alignItems="center"
+                    alignItems="flex-start"
                     component="a"
                     href="https://www.linkedin.com/in/anuragvashist/"
                     target="_blank"
@@ -194,11 +194,11 @@ export const Contact = () => {
                     <Avatar sx={{ bgcolor: "primary.light" }}>
                       <LinkedIn color="primary" />
                     </Avatar>
-                    <Box>
+                    <Box sx={{ minWidth: 0 }}>
                       <Typography variant="body2" color="black">
                         LinkedIn
                       </Typography>
-                      <Typography variant="body1">
+                      <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
                         linkedin.com/in/anuragvashist
                       </Typography>
                     </Box>
@@ -207,7 +207,7 @@ export const Contact = () => {
                   <Stack
                     direction="row"
                     spacing={2}
-                    alignItems="center"
+                    alignItems="flex-start"
                     component="a"
                     href="https://github.com/syncswithanurag"
                     target="_blank"
@@ -221,11 +221,11 @@ export const Contact = () => {
                     <Avatar sx={{ bgcolor: "primary.light" }}>
                       <GitHub color="primary" />
                     </Avatar>
-                    <Box>
+                    <Box sx={{ minWidth: 0 }}>
                       <Typography variant="body2" color="black">
                         GitHub
                       </Typography>
-                      <Typography variant="body1">
+                      <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
                         github.com/syncswithanurag
                       </Typography>
                     </Box>
@@ -237,8 +237,8 @@ export const Contact = () => {
               <Paper
                 elevation={0}
                 sx={{
-                  p: 4,
-                  borderRadius: 4,
+                  p: { xs: 2.2, sm: 4 },
+                  borderRadius: { xs: 3, sm: 4 },
                   bgcolor: "primary.main",
                   color: "primary.contrastText",
                 }}
