@@ -4,7 +4,14 @@ import heroImage from "../../../assets/images/hero-image.jpg";
 import { ArrowRight } from "@mui/icons-material";
 import { Link as RouterLink } from "react-router-dom";
 
+const RESUME_DOWNLOAD_URL =
+  "https://drive.google.com/uc?export=download&id=1NHunOFQKbfdvtyBJDzk-uOznCL_pLZtK";
+
 export const Hero: React.FC = () => {
+  const handleResumeDownload = () => {
+    window.location.href = RESUME_DOWNLOAD_URL;
+  };
+
   const roles = useMemo(
     () => ["Software Developer", "Forntend Developer", "React Developer"],
     []
@@ -199,9 +206,7 @@ export const Hero: React.FC = () => {
             View projects
           </Button>
           <Button
-            component="a"
-            href="/anurag-fe-resume.pdf"
-            download
+            onClick={handleResumeDownload}
             variant="outlined"
             size="large"
             sx={{

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Button,
@@ -14,7 +14,39 @@ import {
 import { GitHub, Mail, LinkedIn, Phone } from "@mui/icons-material";
 
 export const Contact = () => {
-  const theme = useTheme()
+  const theme = useTheme();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    const subject = trimmedName
+      ? `Portfolio contact from ${trimmedName}`
+      : "Portfolio contact form submission";
+
+    const body = [
+      trimmedName ? `Name: ${trimmedName}` : "",
+      trimmedEmail ? `Email: ${trimmedEmail}` : "",
+      "",
+      "Message:",
+      trimmedMessage || "(No message provided)",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const mailtoUrl = `mailto:anurag.syncs@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+  };
+
   return (
     <Box
       component="section"
@@ -39,13 +71,15 @@ export const Contact = () => {
         <Grid container spacing={6}>
           {/* Contact Form */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Stack spacing={3}>
+            <Stack component="form" spacing={3} onSubmit={handleSubmit}>
               <TextField
                 fullWidth
                 label="Your Name"
                 placeholder="John Doe"
                 variant="outlined"
                 size="medium"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
                 sx={{ bgcolor: "white" }}
               />
               <TextField
@@ -55,6 +89,8 @@ export const Contact = () => {
                 variant="outlined"
                 type="email"
                 size="medium"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 sx={{ bgcolor: "white" }}
               />
               <TextField
@@ -65,11 +101,14 @@ export const Contact = () => {
                 rows={6}
                 variant="outlined"
                 size="medium"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
                 sx={{ bgcolor: "white" }}
               />
               <Button
                 variant="contained"
                 size="large"
+                type="submit"
                 sx={{ borderRadius: "50px" }}
               >
                 Send message

@@ -18,6 +18,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import { ThemeColorPicker } from "./ThemeColorPicker";
 import logo from "../../../../public/my-logo.png"
 
+const RESUME_DOWNLOAD_URL =
+  "https://drive.google.com/uc?export=download&id=1NHunOFQKbfdvtyBJDzk-uOznCL_pLZtK";
+
 const navItems = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
@@ -32,6 +35,9 @@ export const Navbar: React.FC = () => {
 
   const isActive = (path: string) => location.pathname === path;
   const handleDrawerToggle = () => setMobileOpen((prev) => !prev);
+  const handleResumeDownload = () => {
+    window.location.href = RESUME_DOWNLOAD_URL;
+  };
 
   return (
     <AppBar
@@ -89,10 +95,7 @@ export const Navbar: React.FC = () => {
           ))}
 
           <Button
-            component="a"
-            href="https://www.linkedin.com/in/anuragvashist/"
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={handleResumeDownload}
             variant="contained"
             size="small"
             sx={{
@@ -151,10 +154,7 @@ export const Navbar: React.FC = () => {
           ))}
           <Box display="flex" justifyContent="center" mt={2}>
             <Button
-              component="a"
-              href="https://www.linkedin.com/in/anuragvashist/"
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={handleResumeDownload}
               variant="contained"
               size="small"
               sx={{

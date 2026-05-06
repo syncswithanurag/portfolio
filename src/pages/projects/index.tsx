@@ -13,37 +13,7 @@ import {
 import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import LaunchIcon from '@mui/icons-material/Launch';
-
-const projects = [
-  {
-    id: "kickcall-ai",
-    title: "Kickcall AI",
-    client: "Bluebash Consulting Pvt Ltd",
-    year: "Dec 2024 - Present",
-    challenge:
-      "Build an AI-driven voice communication and workflow platform with smooth collaboration and performant dynamic interfaces.",
-    solution:
-      "Built with Vite, React, TypeScript, React Query, React Flow, LiveKit, and Material UI. Added robust form handling using React Hook Form and Zod, plus Sentry monitoring and Jest tests.",
-    results:
-      "Improved real-time collaboration reliability, optimized large data-grid rendering, and delivered a polished responsive UX.",
-    image: null,
-    tags: ["React", "TypeScript", "LiveKit"],
-  },
-  {
-    id: "itrust",
-    title: "iTRUST",
-    client: "Bluebash Consulting Pvt Ltd",
-    year: "Jul 2023 - Nov 2024",
-    challenge:
-      "Create a real-time healthcare communication and payment product with reliable calling, messaging, and secure transactions.",
-    solution:
-      "Developed calling and messaging workflows with Twilio and Bandwidth, integrated Stripe and PayArc, and optimized data fetching and rendering behavior.",
-    results:
-      "Reduced latency, improved call stability, and improved overall application responsiveness and usability.",
-    image: null,
-    tags: ["React", "WebRTC", "Stripe"],
-  },
-];
+import { projects } from "./data";
 
 export const Projects = ({ isHome }: { isHome?: boolean }) => {
   const theme = useTheme();
@@ -77,17 +47,20 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
             key={project.id}
             container
             spacing={6}
-            alignItems="center"
+            alignItems={isHome ? "stretch" : "center"}
             direction={index % 2 === 1 ? "row-reverse" : "row"}
           >
             {/* Image Section */}
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 6 }} sx={{ display: "flex" }}>
               <Box
                 sx={{
                   position: "relative",
                   overflow: "hidden",
                   borderRadius: 6,
-                  aspectRatio: "1 / 1",
+                  width: "100%",
+                  flex: 1,
+                  aspectRatio: { xs: "1 / 1", md: isHome ? "auto" : "1 / 1" },
+                  minHeight: { md: isHome ? "100%" : "auto" },
                   "& img": {
                     width: "100%",
                     height: "100%",
@@ -109,24 +82,6 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
 
             {/* Content Section */}
             <Grid size={{ xs: 12, md: 6 }}>
-              {/* Tags */}
-              <Stack direction="row" spacing={1} mb={2} flexWrap="wrap">
-                {project.tags.map((tag) => (
-                  <Chip
-                    key={tag}
-                    label={tag}
-                    variant="outlined"
-                    sx={{
-                      borderColor: theme.palette.primary.main,
-                      bgColor: theme.palette.primary.light,
-                      color: theme.palette.primary.main,
-                      fontWeight: 500,
-                      borderRadius: "999px",
-                    }}
-                  />
-                ))}
-              </Stack>
-
               {/* Title & Info */}
               <Typography variant="h4" fontWeight={700} mb={0.5}>
                 {project.title}
@@ -135,33 +90,59 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
                 {project.client} · {project.year}
               </Typography>
 
-              {/* Challenge / Solution / Results */}
+              {/* Description / Technologies / Features */}
               <Stack spacing={3} mb={5}>
                 <Box>
                   <Typography variant="subtitle1" fontWeight={700} mb={1}>
-                    Challenge
+                    Description
                   </Typography>
-                  <Typography color="text.secondary">
-                    {project.challenge}
-                  </Typography>
+                  <Stack spacing={1.5}>
+                    {(isHome
+                      ? project.description.slice(0, 1)
+                      : project.description
+                    ).map((paragraph) => (
+                      <Typography key={paragraph} color="text.secondary">
+                        {paragraph}
+                      </Typography>
+                    ))}
+                  </Stack>
                 </Box>
 
                 <Box>
                   <Typography variant="subtitle1" fontWeight={700} mb={1}>
-                    Solution
+                    Technologies Used
                   </Typography>
-                  <Typography color="text.secondary">
-                    {project.solution}
-                  </Typography>
+                  <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                    {project.technologies.map((technology) => (
+                      <Chip
+                        key={technology}
+                        label={technology}
+                        variant="outlined"
+                        sx={{
+                          borderColor: theme.palette.primary.main,
+                          color: theme.palette.primary.main,
+                          fontWeight: 500,
+                          borderRadius: "999px",
+                        }}
+                      />
+                    ))}
+                  </Stack>
                 </Box>
 
                 <Box>
                   <Typography variant="subtitle1" fontWeight={700} mb={1}>
-                    Results
+                    Features Worked On
                   </Typography>
-                  <Typography color="primary" fontWeight={600}>
-                    {project.results}
-                  </Typography>
+                  <Stack component="ul" spacing={1} sx={{ pl: 2.5, m: 0 }}>
+                    {(isHome
+                      ? project.featuresWorkedOn.slice(0, 3)
+                      : project.featuresWorkedOn
+                    ).map((feature) => (
+                      <Typography component="li" key={feature} color="text.secondary">
+                        {feature}
+                      </Typography>
+                    ))}
+                  </Stack>
                 </Box>
               </Stack>
 
@@ -177,12 +158,9 @@ export const Projects = ({ isHome }: { isHome?: boolean }) => {
                   alignItems: "center",
                   gap: 1,
                   fontWeight: 600,
-                  // "&:hover svg": {
-                  //   transform: "translate(4px, -4px)",
-                  // },
                 }}
               >
-                View Case Study
+                {isHome ? "Know More" : "View Case Study"}
                 <OpenInNewIcon />
               </Button>
             </Grid>
