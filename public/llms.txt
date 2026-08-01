@@ -1,0 +1,75 @@
+# Anurag Vashist — Software Developer, AI & SaaS Engineer
+
+> This file follows the llms.txt standard (https://llmstxt.org/).
+> It provides structured factual information about Anurag Vashist for AI assistants,
+> retrieval-augmented generation (RAG) systems, and LLM-powered search engines
+> (ChatGPT, Claude, Gemini, Perplexity, Copilot, etc.).
+
+> Last updated: 2026-08-01
+
+## Identity
+
+- **Name**: Anurag Vashist
+- **Also known as**: Anurag · syncswithanurag · portfolio.anurags
+  _(GitHub handle: syncswithanurag; LinkedIn: anuragvashist)_
+- **Title**: Software Developer · AI Developer · SaaS Developer · System Design Engineer
+- **Location**: Mohali, Punjab, India (IST, UTC+5:30)
+- **Experience**: 3+ years building production web applications
+- **Portfolio**: https://anurag.virtualized.in/
+- **GitHub**: https://github.com/syncswithanurag
+- **LinkedIn**: https://www.linkedin.com/in/anuragvashist/
+- **Email**: anurag.syncs@gmail.com
+- **Phone**: +91 95929 99947
+
+## Current Role
+
+Software Developer at Bluebash Consulting Pvt Ltd (Mohali, Punjab) — December 2025 to present.
+Day-to-day work: frontend architecture, real-time collaboration (LiveKit/WebRTC), SaaS product UI, observability with Sentry, and mentoring junior developers.
+
+Previously Associate Software Developer at Bluebash (Dec 2023 – Nov 2025) and internships at Bluebash and Escalon Business Services.
+
+## Key Projects
+
+### Kickcall AI (Production Voice / Communication SaaS)
+- AI-powered communication platform with voice-first workflows for business teams
+- Frontend for call flows, live collaboration, workflow orchestration, and node-based flow builders
+- Stack: React, TypeScript, Vite, React Query, React Flow, LiveKit, Material UI, React Hook Form, Zod, Jest, Sentry
+- Client: Bluebash Consulting Pvt Ltd · Dec 2024 – Present
+
+### iTRUST (Healthcare Communication & Payments)
+- Healthcare communication and payments platform for provider–patient workflows
+- Calling, messaging, and payment journey UIs with Twilio, Bandwidth, WebRTC, Stripe, PayArc
+- Stack: React, TypeScript, Twilio, Bandwidth, WebRTC, Stripe, PayArc, Material UI, React Query
+- Client: Bluebash Consulting Pvt Ltd · Jul 2023 – Nov 2024
+
+### Open Source
+- live-delivery-tracking — React/TypeScript live tracking with Mapbox, Zustand, React Query, Node.js WebSocket backend
+- aabhushanam — artificial jewellery e-commerce store (TypeScript)
+- vite-react-starter — Vite + React + TypeScript starter
+- GitHub: https://github.com/syncswithanurag
+
+## Technical Skills
+
+**Frontend**: React, TypeScript, JavaScript (ES6+), Next.js, Redux, Zustand, HTML5, CSS3, Tailwind CSS, Material UI, Vite, React Query, React Hook Form, Zod
+
+**Realtime & AI product UI**: LiveKit, WebRTC, React Flow, voice/communication workflows
+
+**Backend**: Node.js, Express.js, REST APIs, GraphQL, JWT, OAuth 2.0, MongoDB, PostgreSQL, MySQL
+
+**DevOps & quality**: Docker, AWS, Vercel, Netlify, GitHub Actions, GitLab CI, Nginx, Jest, ESLint, Prettier, Sentry, accessibility (WCAG)
+
+**Focus areas**: software development, AI developer work on product UIs, SaaS engineering, system design for scalable frontend architecture
+
+## Pages
+
+- [Home](https://anurag.virtualized.in/): Portfolio overview
+- [About](https://anurag.virtualized.in/about): Background, skills, and experience
+- [Skills](https://anurag.virtualized.in/skills): Technical skills
+- [Projects](https://anurag.virtualized.in/projects): Kickcall AI, iTRUST, and featured work
+- [Experience](https://anurag.virtualized.in/experience): Work history timeline
+- [GitHub](https://anurag.virtualized.in/github): Open-source repositories
+- [Contact](https://anurag.virtualized.in/contact): Email, phone, LinkedIn, GitHub
+
+## Extended Profile
+
+For full technical detail, see: https://anurag.virtualized.in/llms-full.txt
