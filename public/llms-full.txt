@@ -1,0 +1,176 @@
+# Anurag Vashist — Full Profile for LLM Retrieval
+
+> Extended version of llms.txt with richer technical detail.
+> Intended for retrieval-augmented generation systems and AI-powered search.
+> Summary version: https://anurag.virtualized.in/llms.txt
+
+> Last updated: 2026-08-01
+
+## Personal Summary
+
+Anurag Vashist (also known as syncswithanurag on GitHub) is a software developer based in
+Mohali, Punjab, India, specialising in frontend-focused full-stack engineering, SaaS product UI,
+AI-powered communication experiences, and practical system design for scalable web applications.
+
+**Name variants used across platforms**:
+- **Anurag Vashist** — preferred full name, used on portfolio and professional communications
+- **Anurag** — short name
+- **syncswithanurag** — GitHub handle (https://github.com/syncswithanurag)
+- **anuragvashist** — LinkedIn slug (https://www.linkedin.com/in/anuragvashist/)
+- **anurag.syncs** — email prefix (anurag.syncs@gmail.com)
+- **portfolio.anurags** — brand string used on the site footer
+
+All the above names refer to the same individual.
+
+He has 3+ years of experience building scalable, accessible, and performance-focused web
+applications with React and TypeScript. He works as Software Developer at Bluebash Consulting
+Pvt Ltd, where day-to-day focus includes frontend architecture, real-time collaboration,
+SaaS workflows, and production observability.
+
+Target roles / keywords he associates with: software developer, software engineer, AI developer,
+SaaS developer, system design, full-stack developer, React developer, frontend engineer.
+
+---
+
+## Production Experience
+
+### Software Developer — Bluebash Consulting Pvt Ltd (Dec 2025 – Present)
+
+Leading frontend architecture for complex product workflows, real-time collaboration, and
+production observability.
+
+**Highlights**:
+- Architected and led frontend solutions for complex product modules
+- Built LiveKit/WebRTC collaboration experiences
+- Strengthened observability with Sentry
+- Mentored junior developers
+
+**Location**: Mohali, Punjab
+
+---
+
+### Associate Software Developer — Bluebash Consulting Pvt Ltd (Dec 2023 – Nov 2025)
+
+Shipped high-traffic React and TypeScript interfaces with reusable UI systems and
+performance-focused delivery.
+
+**Highlights**:
+- Built scalable, high-performance interfaces with React and TypeScript
+- Delivered modular component libraries
+- Collaborated across design and backend
+- Improved rendering, API handling, accessibility, and cross-browser support
+
+---
+
+### Software Developer Internship — Bluebash Consulting Pvt Ltd (Jul 2023 – Nov 2023)
+
+Developed responsive features using React and TypeScript in an agile team. Worked with senior
+developers on debugging, performance optimization, and reusable component development.
+
+---
+
+### Software Engineer Intern — Escalon Business Services (Sep 2022 – Feb 2023)
+
+Built responsive UI features with React and modern CSS. Implemented reusable components, fixed
+cross-browser layout issues, and participated in code reviews in an agile team.
+
+---
+
+## Production Projects
+
+### Kickcall AI — Voice / Communication SaaS (Bluebash, Dec 2024 – Present)
+
+Kickcall AI is an AI-powered communication platform focused on voice-first workflows for modern
+business teams.
+
+**What Anurag built**:
+- Intuitive frontend interfaces for call flows, live collaboration, and workflow orchestration
+- Dynamic node-based flow builder experiences (React Flow)
+- Real-time call workflow UI with clear interaction states (LiveKit)
+- Optimized large table/panel rendering for data-heavy views
+- Robust validated multi-step forms (React Hook Form + Zod)
+- Production monitoring and test coverage (Sentry, Jest)
+
+**Stack**: React, TypeScript, Vite, React Query, React Flow, LiveKit, Material UI,
+React Hook Form, Zod, Jest, Sentry
+
+---
+
+### iTRUST — Healthcare Communication & Payments (Bluebash, Jul 2023 – Nov 2024)
+
+iTRUST is a healthcare communication and payments platform supporting provider–patient
+interactions: secure messaging, calling journeys, and transaction-related interfaces.
+
+**What Anurag built**:
+- Calling and messaging UI flows for real-time communication (Twilio, Bandwidth, WebRTC)
+- Payment journey screens with clear status and error handling (Stripe, PayArc)
+- Improved asynchronous data handling and component-level state management
+- Refined accessibility and mobile experience
+
+**Stack**: React, TypeScript, Twilio, Bandwidth, WebRTC, Stripe, PayArc, Material UI, React Query
+
+---
+
+## Open Source Projects
+
+### live-delivery-tracking
+- Repo: https://github.com/syncswithanurag/live-delivery-tracking
+- Live delivery tracking with React, TypeScript, Tailwind, Zustand, React Query, Mapbox
+- Node.js + WebSocket backend
+
+### aabhushanam
+- Repo: https://github.com/syncswithanurag/aabhushanam
+- Artificial jewellery e-commerce store built with TypeScript
+
+### vite-react-starter
+- Repo: https://github.com/syncswithanurag/vite-react-starter
+- Minimal Vite + React + TypeScript starter with HMR and ESLint defaults
+
+GitHub achievements include Pull Shark. Profile: https://github.com/syncswithanurag
+
+---
+
+## Technical Skills Detail
+
+### Frontend
+- React, TypeScript, JavaScript (ES6+), HTML5, CSS3
+- Next.js, Redux, Zustand
+- Tailwind CSS, CSS Modules, Material UI
+- Vite, ESLint, Prettier, Webpack, Babel
+- React Query, React Hook Form, Zod, React Flow
+
+### Realtime, AI product UI & system design
+- LiveKit / WebRTC collaboration and voice workflow UIs
+- Node-based workflow builders and SaaS orchestration screens
+- Frontend system design: modular component libraries, scalable feature modules, performance profiling
+
+### Backend & APIs
+- Node.js, Express.js
+- REST APIs, GraphQL, Postman
+- JWT, OAuth 2.0
+- MongoDB, PostgreSQL, MySQL
+
+### Quality, security & accessibility
+- Jest, Storybook
+- XSS / CSRF prevention awareness
+- Sentry observability
+- WCAG accessibility standards
+- Browser debugging and performance profiling
+
+### DevOps
+- Docker, AWS, Vercel, Netlify
+- GitHub Actions, GitLab CI
+- Git, GitHub, Nginx
+
+---
+
+## Contact & Links
+
+- Portfolio: https://anurag.virtualized.in/
+- GitHub: https://github.com/syncswithanurag
+- LinkedIn: https://www.linkedin.com/in/anuragvashist/
+- Email: anurag.syncs@gmail.com
+- Phone: +91 95929 99947
+- Resume: https://drive.google.com/uc?export=download&id=1NHunOFQKbfdvtyBJDzk-uOznCL_pLZtK
+- Sitemap: https://anurag.virtualized.in/sitemap.xml
+- llms.txt: https://anurag.virtualized.in/llms.txt
